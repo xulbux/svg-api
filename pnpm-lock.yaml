@@ -167,20 +167,20 @@ importers:
   .:
     dependencies:
       '@iconify-json/devicon-plain':
-        specifier: ^1.2.62
-        version: 1.2.62
+        specifier: ^1.2.79
+        version: 1.2.79
       '@iconify-json/file-icons':
         specifier: ^1.2.2
         version: 1.2.2
       '@iconify-json/simple-icons':
-        specifier: ^1.2.100
-        version: 1.2.100
+        specifier: ^1.2.105
+        version: 1.2.105
       hono:
         specifier: ^4.13.20
         version: 4.13.20
       lucide-static:
-        specifier: ^1.57.0
-        version: 1.57.0
+        specifier: ^1.87.0
+        version: 1.87.0
       opentype.js:
         specifier: ^2.0.0
         version: 2.0.0
@@ -432,14 +432,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@iconify-json/devicon-plain@1.2.62':
-    resolution: {integrity: sha512-3jZJ80bBym2ZOZOKvFh2NaJjzmESHmXrSd8DKOmIMV5iEEZNYFgF5eJYAvOmk7v2t4dOOAEd6jdcjkZa/QGf4w==}
+  '@iconify-json/devicon-plain@1.2.79':
+    resolution: {integrity: sha512-yV2pKOw8Kx7xjE7RH14ezioY+co8eEKcIqXbGsmyY2g/g6YPcpzvBEXsNqvjqX3Ia7zuw0kPIoMF9WlE8ePy8w==}
 
   '@iconify-json/file-icons@1.2.2':
     resolution: {integrity: sha512-ajk44wYGTiu79EAyrfNHNaxZ1/2Z1xuSOAvYUT/pAPWHc+P6n9TUZP/ccnPG18kx0WMBxmkHHQ9/zkm6ENhk+Q==}
 
-  '@iconify-json/simple-icons@1.2.100':
-    resolution: {integrity: sha512-536pN2RCEQyy5bYwzayrs4e9egr8cmtVcbdSHLaQl/ULUsihzn1eZ0+Hhn50zgz9cbEotiynKsKQSEjFJ7qKmw==}
+  '@iconify-json/simple-icons@1.2.105':
+    resolution: {integrity: sha512-HREIGvLmk33bCRtvFk4wFScBmiv1SkcQ0ofU3lyGq2NTWgDiT9rkxMd4NtldpgHtvnLPs1Aikzf1gJC2hQeDLA==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -1519,8 +1519,8 @@ packages:
   linkify-it@6.1.0:
     resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
 
-  lucide-static@1.57.0:
-    resolution: {integrity: sha512-nuf4YoaKt3Pq9scXVQ71SLr0Q1/UZiTcfBBivFsCVL6biAzPplTikVWXLetBmK3oFEJS6f2L1rzgEsoJN/Ce0Q==}
+  lucide-static@1.87.0:
+    resolution: {integrity: sha512-PqBn/aXv1MQLE18HqRO9iBzaH7nehke0Yu9B1Js/PFv0penav2j7LcyHr7lf30ssB1cNjW13OkuYmFfOwYGj+g==}
 
   magic-string@1.4.3:
     resolution: {integrity: sha512-z12OxmaPGE0F4xlpGdjuAUckipLpQlTAuAmyGhNoD7ODpYUzvDfvtxUbjM/jwznyP178oju/KDdyi220wNJ0RQ==}
@@ -2111,7 +2111,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@iconify-json/devicon-plain@1.2.62':
+  '@iconify-json/devicon-plain@1.2.79':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -2119,7 +2119,7 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/simple-icons@1.2.100':
+  '@iconify-json/simple-icons@1.2.105':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -2872,7 +2872,7 @@ snapshots:
     dependencies:
       uc.micro: 3.0.0
 
-  lucide-static@1.57.0: {}
+  lucide-static@1.87.0: {}
 
   magic-string@1.4.3:
     dependencies:
