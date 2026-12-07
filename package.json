@@ -26,11 +26,11 @@
   "engines": { "node": ">=26" },
   "packageManager": "pnpm@12.15.0",
   "dependencies": {
-    "@iconify-json/devicon-plain": "^1.2.62",
+    "@iconify-json/devicon-plain": "^1.2.79",
     "@iconify-json/file-icons": "^1.2.2",
-    "@iconify-json/simple-icons": "^1.2.100",
+    "@iconify-json/simple-icons": "^1.2.105",
     "hono": "^4.13.20",
-    "lucide-static": "^1.57.0",
+    "lucide-static": "^1.87.0",
     "opentype.js": "^2.0.0"
   },
   "devDependencies": {
