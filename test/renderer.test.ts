@@ -2253,7 +2253,7 @@ describe('cross-renderer regressions', () => {
 
     // [4] Zero-ink emoji-only quote text/author and badge segments collapse cleanly instead of leaving blank shells or orphaned dashes:
     const emojiQuoteSvg = renderQuote({ author: '😀', color: 'indigo', text: '😀' });
-    expect(extractAriaLabel(emojiQuoteSvg)).toBe('Always creating more cool stuff for you.');
+    expect(extractAriaLabel(emojiQuoteSvg)).toBe('Always creating more cool stuff.');
 
     const emojiLabelBadgeSvg = renderBadge({
       color: 'emerald',

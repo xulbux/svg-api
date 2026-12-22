@@ -176,7 +176,7 @@ export const QUOTE_SIZE_MAP: Readonly<Record<SizePreset, number>> = {
 const MAX_QUOTE_LINES = 10;
 
 /** Placeholder quote rendered when the requested text has no visible words. */
-const DEFAULT_QUOTE_TEXT = 'Always creating more cool stuff for you.';
+const DEFAULT_QUOTE_TEXT = 'Always creating more cool stuff.';
 
 /** Fraction of the font size within which an estimated (advance-based) line width is verified with an exact ink measurement. */
 const WRAP_TOLERANCE_RATIO = 0.25;
