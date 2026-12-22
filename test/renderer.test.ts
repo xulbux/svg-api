@@ -331,7 +331,7 @@ describe('renderBadge & renderButton', () => {
     const defaultSparklesSvg = renderButton({
       color: 'indigo',
       icon: 'sparkles',
-      label: 'Explore svg.xul.is',
+      label: 'Explore svg.nx.fo',
       variant: '1',
     });
     expect(defaultSparklesSvg).not.toContain('<animateTransform');
@@ -340,7 +340,7 @@ describe('renderBadge & renderButton', () => {
       anim: 'sheen',
       color: 'indigo',
       icon: 'sparkles',
-      label: 'Explore svg.xul.is',
+      label: 'Explore svg.nx.fo',
       variant: '1',
     });
     expect(sheenOnlyButtonSvg).toContain('clipPath id="sheen-clip-');
@@ -350,7 +350,7 @@ describe('renderBadge & renderButton', () => {
       anim: 'sheen,auto',
       color: 'indigo',
       icon: 'sparkles',
-      label: 'Explore svg.xul.is',
+      label: 'Explore svg.nx.fo',
       variant: '1',
     });
     expect(sheenAndAutoButtonSvg).toContain('clipPath id="sheen-clip-');
@@ -1674,7 +1674,7 @@ describe('renderTyping', () => {
       color: 'sky',
       hint: 'utf8',
       layout: 'browser',
-      lines: 'svg.xul.is',
+      lines: 'svg.nx.fo',
     });
     expect(browserSvg).toContain('height="22" rx="5" fill="rgba(9,10,15,0.62)" />');
     expect(browserSvg).toBe(
@@ -1683,7 +1683,7 @@ describe('renderTyping', () => {
         color: 'sky',
         hint: 'utf8',
         layout: 'browser',
-        lines: 'svg.xul.is',
+        lines: 'svg.nx.fo',
       })
     );
 
@@ -2225,7 +2225,7 @@ describe('cross-renderer regressions', () => {
       color: 'sky',
       hint: 'icon:terminal Enter',
       layout: 'browser',
-      lines: ['https://svg.xul.is'],
+      lines: ['https://svg.nx.fo'],
       size: 32,
       width: 200,
     });

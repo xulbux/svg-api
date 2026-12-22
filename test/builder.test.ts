@@ -283,7 +283,7 @@ function collectPreviewPaths(html: string): string[] {
   const paths: string[] = [];
   for (const match of html.matchAll(PREVIEW_LINK_RX)) {
     const href = (match.groups?.href ?? '').replaceAll('&amp;', '&');
-    const url = new URL(href, 'https://svg.xul.is');
+    const url = new URL(href, 'https://svg.nx.fo');
     expect(url.pathname.startsWith('/builder/'), href).toBe(true);
     paths.push(`${url.pathname.slice('/builder'.length)}${url.search}`);
   }
@@ -444,7 +444,7 @@ function mountServiceBuilderAt(initialHref: string): {
     querySelectorAll: () => [],
   });
   const replacedUrls: string[] = [];
-  const locationState = { href: initialHref, origin: 'https://svg.xul.is' };
+  const locationState = { href: initialHref, origin: 'https://svg.nx.fo' };
 
   evaluateClientDom(builderScript, {
     Element: FakeElement,
@@ -1491,7 +1491,7 @@ describe('builder client core', () => {
     expect(core.parsePath(getBuilderSchema('badge'), '/badge/a/b/c')).toBeUndefined();
     expect(core.parsePath(getBuilderSchema('badge'), '/badge/status/online/up')).toBeUndefined();
     // The Worker's route prefixes are case-sensitive:
-    expect(resolveSvgRoute(new URL('https://svg.xul.is/Badge/build/passing'))).toBeUndefined();
+    expect(resolveSvgRoute(new URL('https://svg.nx.fo/Badge/build/passing'))).toBeUndefined();
     expect(core.parsePath(getBuilderSchema('badge'), '/Badge/build/passing')).toBeUndefined();
     expect(core.parsePath(getBuilderSchema('icon'), '/ICON/rocket')).toBeUndefined();
     // Single-segment targets take 3 or 4 segments; owner-less presets never take an owner segment:
@@ -1894,16 +1894,16 @@ describe('builder client core', () => {
   });
 
   it('builds exact Markdown, HTML, and URL snippets with escaped alt text and links', () => {
-    const url = 'https://svg.xul.is/badge/build/passing?icon=circle-check';
+    const url = 'https://svg.nx.fo/badge/build/passing?icon=circle-check';
     expect(core.buildSnippets(url, 'build [ok]', '')).toEqual({
-      html: '<img src="https://svg.xul.is/badge/build/passing?icon=circle-check" alt="build [ok]" />',
-      markdown: String.raw`![build \[ok\]](https://svg.xul.is/badge/build/passing?icon=circle-check)`,
+      html: '<img src="https://svg.nx.fo/badge/build/passing?icon=circle-check" alt="build [ok]" />',
+      markdown: String.raw`![build \[ok\]](https://svg.nx.fo/badge/build/passing?icon=circle-check)`,
       url,
     });
-    const linked = core.buildSnippets(url, 'a "quoted" <alt>', 'https://xul.is');
-    expect(linked.markdown).toBe(`[![a "quoted" <alt>](${url})](https://xul.is)`);
+    const linked = core.buildSnippets(url, 'a "quoted" <alt>', 'https://nx.fo');
+    expect(linked.markdown).toBe(`[![a "quoted" <alt>](${url})](https://nx.fo)`);
     expect(linked.html).toBe(
-      `<a href="https://xul.is"><img src="${url}" alt="a &quot;quoted&quot; &lt;alt&gt;" /></a>`
+      `<a href="https://nx.fo"><img src="${url}" alt="a &quot;quoted&quot; &lt;alt&gt;" /></a>`
     );
     expect(core.buildAltText(getBuilderSchema('badge'), { label: 'build', value: 'passing' })).toBe(
       'build: passing'
@@ -1911,13 +1911,13 @@ describe('builder client core', () => {
   });
 
   it('percent-encodes Markdown link targets and keeps raw & in HTML snippets (regression: broken snippets)', () => {
-    const url = 'https://svg.xul.is/badge/a/b?icon=zap&color=rose';
+    const url = 'https://svg.nx.fo/badge/a/b?icon=zap&color=rose';
     const snippets = core.buildSnippets(url, String.raw`a\b`, 'https://example.com/a (b)/<c>');
     expect(snippets.markdown).toBe(
       String.raw`[![a\\b](${url})](https://example.com/a%20%28b%29/%3Cc%3E)`
     );
     expect(snippets.html).toBe(
-      `<a href="https://example.com/a (b)/&lt;c&gt;"><img src="https://svg.xul.is/badge/a/b?icon=zap&color=rose" alt="a\\b" /></a>`
+      `<a href="https://example.com/a (b)/&lt;c&gt;"><img src="https://svg.nx.fo/badge/a/b?icon=zap&color=rose" alt="a\\b" /></a>`
     );
     const htmlTokens = core.buildSnippetTokens(url, 'x', '').html;
     expect(htmlTokens).toContainEqual(['hl-path', '/a/b']);
@@ -1927,14 +1927,14 @@ describe('builder client core', () => {
 
   it('builds the same Markdown tokens as the docs code drawers', () => {
     const cases: [url: string, alt: string, href: string | undefined][] = [
-      ['https://svg.xul.is/badge/build/passing', 'build', undefined],
+      ['https://svg.nx.fo/badge/build/passing', 'build', undefined],
       [
-        'https://svg.xul.is/badge/a/b?icon=zap&color=rose&flag',
+        'https://svg.nx.fo/badge/a/b?icon=zap&color=rose&flag',
         String.raw`C++ [beta] \ x`,
-        'https://xul.is',
+        'https://nx.fo',
       ],
-      ['https://svg.xul.is/quote/Hi?text=a b&x=(y)', 'Quote <1>', 'https://example.com/a (b)'],
-      ['https://svg.xul.is/stack/c,cpp:4|rust', 'Tech & "Stack"', undefined],
+      ['https://svg.nx.fo/quote/Hi?text=a b&x=(y)', 'Quote <1>', 'https://example.com/a (b)'],
+      ['https://svg.nx.fo/stack/c,cpp:4|rust', 'Tech & "Stack"', undefined],
     ];
     for (const [url, alt, href] of cases) {
       expect(core.buildSnippetTokens(url, alt, href ?? '').markdown, url).toEqual(
@@ -2019,35 +2019,35 @@ describe('builder client core', () => {
   it('builds readable /builder/<svg-path> share links while preserving SVG query pairs and alt/link overrides', () => {
     const shareUrl = new URL(
       core.buildShareUrl(
-        'https://svg.xul.is/builder/badge?path=%2Fold&alt=old',
+        'https://svg.nx.fo/builder/badge?path=%2Fold&alt=old',
         '/badge/a/b?color=rose&icon=sparkles,arrow-right',
         'My alt',
-        'https://xul.is'
+        'https://nx.fo'
       )
     );
     expect(shareUrl.href).toBe(
-      'https://svg.xul.is/builder/badge/a/b?color=rose&icon=sparkles,arrow-right&alt=My+alt&link=https%3A%2F%2Fxul.is'
+      'https://svg.nx.fo/builder/badge/a/b?color=rose&icon=sparkles,arrow-right&alt=My+alt&link=https%3A%2F%2Fnx.fo'
     );
     expect(shareUrl.searchParams.has('path')).toBe(false);
     expect(shareUrl.searchParams.get('alt')).toBe('My alt');
-    expect(shareUrl.searchParams.get('link')).toBe('https://xul.is');
+    expect(shareUrl.searchParams.get('link')).toBe('https://nx.fo');
     const cleared = new URL(core.buildShareUrl(shareUrl.href, '/badge/a', '', ''));
-    expect(cleared.href).toBe('https://svg.xul.is/builder/badge/a');
+    expect(cleared.href).toBe('https://svg.nx.fo/builder/badge/a');
     expect(cleared.searchParams.has('alt')).toBe(false);
     expect(cleared.searchParams.has('link')).toBe(false);
 
     // Canonicalizes alias prefixes (`/btn`, `/type`) and preserves base pathname when `path` is empty:
     expect(
-      core.buildShareUrl('https://svg.xul.is/builder/button', '/btn/Try/Now?color=sky', '', '')
-    ).toBe('https://svg.xul.is/builder/button/Try/Now?color=sky');
+      core.buildShareUrl('https://svg.nx.fo/builder/button', '/btn/Try/Now?color=sky', '', '')
+    ).toBe('https://svg.nx.fo/builder/button/Try/Now?color=sky');
     expect(
-      core.buildShareUrl('https://svg.xul.is/builder/typing', '/type/Hi?color=cyan', '', '')
-    ).toBe('https://svg.xul.is/builder/typing/Hi?color=cyan');
-    expect(core.buildShareUrl('https://svg.xul.is/builder/service', '', 'Custom', '')).toBe(
-      'https://svg.xul.is/builder/service?alt=Custom'
+      core.buildShareUrl('https://svg.nx.fo/builder/typing', '/type/Hi?color=cyan', '', '')
+    ).toBe('https://svg.nx.fo/builder/typing/Hi?color=cyan');
+    expect(core.buildShareUrl('https://svg.nx.fo/builder/service', '', 'Custom', '')).toBe(
+      'https://svg.nx.fo/builder/service?alt=Custom'
     );
-    expect(core.buildShareUrl('https://svg.xul.is/builder/service', '', '', '')).toBe(
-      'https://svg.xul.is/builder/service'
+    expect(core.buildShareUrl('https://svg.nx.fo/builder/service', '', '', '')).toBe(
+      'https://svg.nx.fo/builder/service'
     );
   });
 
@@ -2777,10 +2777,9 @@ describe('builder pages & "Open in Builder" links', () => {
       expect(target, path).toBeDefined();
       expect(target?.href, path).toBe(`/builder${path}`);
       const schema = getBuilderSchema(target?.kind ?? 'badge');
-      expect(
-        core.extractBuilderPrefillPath(`https://svg.xul.is${target?.href}`, schema),
+      expect(core.extractBuilderPrefillPath(`https://svg.nx.fo${target?.href}`, schema), path).toBe(
         path
-      ).toBe(path);
+      );
       const parsed = core.parsePath(schema, path);
       expect(parsed, path).toBeDefined();
       const rebuilt = core.buildPath(schema, parsed ?? {}).path;
@@ -2831,13 +2830,13 @@ describe('builder pages & "Open in Builder" links', () => {
     for (const route of SVG_ROUTES) {
       const samplePath = `/${route.prefix}/sample`;
       const canonicalPrefix = route.aliasOf ?? route.prefix;
-      expect(core.resolvePathBuilderKind(samplePath, 'https://svg.xul.is'), route.prefix).toBe(
+      expect(core.resolvePathBuilderKind(samplePath, 'https://svg.nx.fo'), route.prefix).toBe(
         route.builderKind
       );
       expect(
-        core.buildShareUrl(`https://svg.xul.is/builder/${route.builderKind}`, samplePath, '', ''),
+        core.buildShareUrl(`https://svg.nx.fo/builder/${route.builderKind}`, samplePath, '', ''),
         route.prefix
-      ).toBe(`https://svg.xul.is/builder/${canonicalPrefix}/sample`);
+      ).toBe(`https://svg.nx.fo/builder/${canonicalPrefix}/sample`);
     }
   });
 
@@ -2892,11 +2891,11 @@ describe('builder pages & "Open in Builder" links', () => {
     });
 
     const snippets = core.buildSnippets(
-      'https://svg.xul.is/badge/a/b?color=sky&copy=1',
+      'https://svg.nx.fo/badge/a/b?color=sky&copy=1',
       'A &amp; B',
       ''
     );
-    expect(snippets.html).toContain('src="https://svg.xul.is/badge/a/b?color=sky&copy=1"');
+    expect(snippets.html).toContain('src="https://svg.nx.fo/badge/a/b?color=sky&copy=1"');
     expect(snippets.html).toContain('alt="A &amp;amp; B"');
   });
 
@@ -2939,21 +2938,21 @@ describe('builder pages & "Open in Builder" links', () => {
       core.buildDefaultLinkTarget(
         serviceSchema,
         { metric: 'stars', owner: '', service: 'gh', target: 'hono' },
-        'https://svg.xul.is/badge/gh/hono/stars'
+        'https://svg.nx.fo/badge/gh/hono/stars'
       )
-    ).toBe('https://svg.xul.is/badge/gh/hono/stars');
+    ).toBe('https://svg.nx.fo/badge/gh/hono/stars');
     expect(
       core.buildDefaultLinkTarget(
         serviceSchema,
         { metric: 'v', owner: '', service: 'terraform', target: 'terraform-aws-modules/vpc' },
-        'https://svg.xul.is/badge/terraform/terraform-aws-modules/vpc/v'
+        'https://svg.nx.fo/badge/terraform/terraform-aws-modules/vpc/v'
       )
-    ).toBe('https://svg.xul.is/badge/terraform/terraform-aws-modules/vpc/v');
+    ).toBe('https://svg.nx.fo/badge/terraform/terraform-aws-modules/vpc/v');
     expect(
       core.buildDefaultLinkTarget(
         serviceSchema,
         { metric: 'v', owner: '', service: 'terraform', target: 'terraform-aws-modules/vpc/aws' },
-        'https://svg.xul.is/badge/terraform/terraform-aws-modules/vpc/aws/v'
+        'https://svg.nx.fo/badge/terraform/terraform-aws-modules/vpc/aws/v'
       )
     ).toBe('https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws');
   });
@@ -3269,7 +3268,7 @@ describe('builder pages & "Open in Builder" links', () => {
     const fakeGlobal = {
       clearTimeout: noopDomAction,
       fetch: () => Promise.resolve(new Response('{}')),
-      location: { href: 'https://svg.xul.is/builder/typing' },
+      location: { href: 'https://svg.nx.fo/builder/typing' },
       matchMedia: () => ({ addEventListener: noopDomAction, matches: false }),
       setTimeout: () => 0,
       svgSite: {
@@ -3524,7 +3523,7 @@ describe('builder pages & "Open in Builder" links', () => {
           pendingTimer = undefined;
         },
         fetch: () => Promise.resolve(new Response('{}')),
-        location: { href: 'https://svg.xul.is/builder/button' },
+        location: { href: 'https://svg.nx.fo/builder/button' },
         matchMedia: () => ({ addEventListener: noopDomAction, matches: false }),
         setTimeout(callback: () => void) {
           pendingTimer = callback;
@@ -3644,16 +3643,16 @@ describe('builder pages & "Open in Builder" links', () => {
       core.buildDefaultLinkTarget(
         serviceSchema,
         { metric: 'stars', owner: '..', service: 'gh', target: 'svg-api' },
-        'https://svg.xul.is/badge/gh/../svg-api/stars?color=rose'
+        'https://svg.nx.fo/badge/gh/../svg-api/stars?color=rose'
       )
-    ).toBe('https://svg.xul.is/badge/gh/../svg-api/stars');
+    ).toBe('https://svg.nx.fo/badge/gh/../svg-api/stars');
     expect(
       core.buildDefaultLinkTarget(
         serviceSchema,
         { metric: 'v', owner: '', service: 'npm', target: '.' },
-        'https://svg.xul.is/badge/npm/./v?color=rose'
+        'https://svg.nx.fo/badge/npm/./v?color=rose'
       )
-    ).toBe('https://svg.xul.is/badge/npm/./v');
+    ).toBe('https://svg.nx.fo/badge/npm/./v');
 
     // [2] `typingLines` marks only row `0` `aria-invalid="true"` when `.is-missing` adds a second row:
     const typingHarness = mountTypingLinesDomHarness('');
@@ -3676,7 +3675,7 @@ describe('builder pages & "Open in Builder" links', () => {
     // [3] Clean URL bar lifecycle on `/builder/button`:
     const replacedUrls: string[] = [];
     const copiedTexts: string[] = [];
-    const locationState = { href: 'https://svg.xul.is/builder/button' };
+    const locationState = { href: 'https://svg.nx.fo/builder/button' };
     const shareListeners: (() => void)[] = [];
     const resetListeners: (() => void)[] = [];
     const shareButton = Object.assign(Object.create(FakeHTMLButtonElement.prototype) as object, {
@@ -3813,7 +3812,7 @@ describe('builder pages & "Open in Builder" links', () => {
     for (const listener of shareListeners) {
       listener();
     }
-    expect(copiedTexts).toEqual(['https://svg.xul.is/builder/button/Launch']);
+    expect(copiedTexts).toEqual(['https://svg.nx.fo/builder/button/Launch']);
 
     // Editing a control enables URL sync and updates the address bar on debounce:
     labelInput.value = 'Deploy';
@@ -3821,17 +3820,17 @@ describe('builder pages & "Open in Builder" links', () => {
       inputListener({ target: labelInput, type: 'input' });
     }
     flushDebounce();
-    expect(replacedUrls).toEqual(['https://svg.xul.is/builder/button/Deploy']);
+    expect(replacedUrls).toEqual(['https://svg.nx.fo/builder/button/Deploy']);
 
     // Clicking `Clear` immediately restores the clean `/builder/button` pathname and keeps it clean after debounce:
     for (const listener of resetListeners) {
       listener();
     }
     expect(replacedUrls.at(-1)).toBe('/builder/button');
-    expect(locationState.href).toBe('https://svg.xul.is/builder/button');
+    expect(locationState.href).toBe('https://svg.nx.fo/builder/button');
     flushDebounce();
     expect(replacedUrls.at(-1)).toBe('/builder/button');
-    expect(locationState.href).toBe('https://svg.xul.is/builder/button');
+    expect(locationState.href).toBe('https://svg.nx.fo/builder/button');
   });
 
   it('positions popovers in the beforetoggle microtask before first paint without duplicating work on toggle (regression: first-open top-left flash)', async () => {
@@ -3886,7 +3885,7 @@ describe('builder pages & "Open in Builder" links', () => {
       globalThis: {
         clearTimeout: noopDomAction,
         fetch: () => Promise.resolve(new Response('{}')),
-        location: { href: 'https://svg.xul.is/builder/badge' },
+        location: { href: 'https://svg.nx.fo/builder/badge' },
         matchMedia: () => ({ addEventListener: noopDomAction, matches: false }),
         setTimeout: () => 0,
         svgSite: {
@@ -4071,7 +4070,7 @@ describe('builder pages & "Open in Builder" links', () => {
       globalThis: {
         clearTimeout: noopDomAction,
         fetch: () => Promise.resolve(new Response('{}')),
-        location: { href: 'https://svg.xul.is/builder/badge' },
+        location: { href: 'https://svg.nx.fo/builder/badge' },
         matchMedia: () => ({ addEventListener: noopDomAction, matches: false }),
         setTimeout: () => 0,
         svgSite: {
@@ -4115,7 +4114,7 @@ describe('builder pages & "Open in Builder" links', () => {
   });
 
   it('keeps resolvePathBuilderKind in lockstep with SVG_ROUTES prefixes and segment limits (drift guard)', () => {
-    const origin = 'https://svg.xul.is';
+    const origin = 'https://svg.nx.fo';
     for (const route of SVG_ROUTES) {
       expect(resolvePathBuilderKind(`/${route.prefix}/sample`, origin), route.prefix).toBe(
         route.builderKind
@@ -4134,7 +4133,7 @@ describe('builder pages & "Open in Builder" links', () => {
   });
 
   it('round-trips URL, Markdown, HTML, bare-host, relative, and share-link snippets through parseImportedSnippet and rejects unsafe or invalid inputs', () => {
-    const origins = ['https://svg.xul.is', 'http://localhost:8787'];
+    const origins = ['https://svg.nx.fo', 'http://localhost:8787'];
     const roundTripCases: { alt: string; kind: BuilderKind; link: string; path: string }[] = [
       {
         alt: String.raw`build \[ok\] & <fast>`,
@@ -4170,13 +4169,13 @@ describe('builder pages & "Open in Builder" links', () => {
       {
         alt: 'Quote by Ada',
         kind: 'quote',
-        link: 'https://xul.is',
+        link: 'https://nx.fo',
         path: '/quote/Ada/Simplicity+first?variant=3',
       },
     ];
 
     for (const sample of roundTripCases) {
-      const fullUrl = `https://svg.xul.is${sample.path}`;
+      const fullUrl = `https://svg.nx.fo${sample.path}`;
       const snippets = core.buildSnippets(fullUrl, sample.alt, sample.link);
       expect(core.parseImportedSnippet(snippets.url, origins), `url: ${sample.path}`).toEqual({
         alt: '',
@@ -4191,7 +4190,7 @@ describe('builder pages & "Open in Builder" links', () => {
         sample
       );
       const shareUrl = core.buildShareUrl(
-        `https://svg.xul.is/builder/${sample.kind}`,
+        `https://svg.nx.fo/builder/${sample.kind}`,
         sample.path,
         sample.alt,
         sample.link
@@ -4200,7 +4199,7 @@ describe('builder pages & "Open in Builder" links', () => {
     }
 
     // Bare hosts, local dev origins, root-relative aliases, CommonMark titles/brackets, and single-quoted multi-line HTML:
-    expect(core.parseImportedSnippet('  svg.xul.is/btn/Try/Now?color=sky  ', origins)).toEqual({
+    expect(core.parseImportedSnippet('  svg.nx.fo/btn/Try/Now?color=sky  ', origins)).toEqual({
       alt: '',
       kind: 'button',
       link: '',
@@ -4213,51 +4212,28 @@ describe('builder pages & "Open in Builder" links', () => {
       path: '/type/Hello+world',
     });
     expect(
-      core.parseImportedSnippet('![Status](https://svg.xul.is/badge/ci/green "CI Badge")', origins)
+      core.parseImportedSnippet('![Status](https://svg.nx.fo/badge/ci/green "CI Badge")', origins)
     ).toEqual({ alt: 'Status', kind: 'badge', link: '', path: '/badge/ci/green' });
     expect(
       core.parseImportedSnippet(
-        '[![Docs](<https://svg.xul.is/icon/book-open>)](<https://xul.is/docs (v1)>)',
+        '[![Docs](<https://svg.nx.fo/icon/book-open>)](<https://nx.fo/docs (v1)>)',
         origins
       )
     ).toEqual({
       alt: 'Docs',
       kind: 'icon',
-      link: 'https://xul.is/docs (v1)',
+      link: 'https://nx.fo/docs (v1)',
       path: '/icon/book-open',
     });
     expect(
       core.parseImportedSnippet(
-        "<a target='_blank' href='https://xul.is'>\n  <img alt='A &#39;B&#39; &gt; C' src='https://svg.xul.is/stack/ts,go' />\n</a>",
+        "<a target='_blank' href='https://nx.fo'>\n  <img alt='A &#39;B&#39; &gt; C' src='https://svg.nx.fo/stack/ts,go' />\n</a>",
         origins
       )
-    ).toEqual({ alt: "A 'B' > C", kind: 'stack', link: 'https://xul.is', path: '/stack/ts,go' });
+    ).toEqual({ alt: "A 'B' > C", kind: 'stack', link: 'https://nx.fo', path: '/stack/ts,go' });
     expect(
       core.parseImportedSnippet(
-        '[![python](https://svg.xul.is/button/Python?icon=snake&variant=3)](https://github.com/xulbux/python)',
-        origins
-      )
-    ).toEqual({
-      alt: 'python',
-      kind: 'button',
-      link: 'https://github.com/xulbux/python',
-      path: '/button/Python?icon=snake&variant=3',
-    });
-    expect(
-      core.parseImportedSnippet(
-        '<a id="tech-stack" href="#tech-stack"><img src="https://svg.xul.is/icon/microchip?size=40" align="left"></a>',
-        origins
-      )
-    ).toEqual({ alt: '', kind: 'icon', link: '#tech-stack', path: '/icon/microchip?size=40' });
-    expect(
-      core.parseImportedSnippet(
-        '## <a id="tech-stack" href="#tech-stack"><img src="https://svg.xul.is/icon/microchip?size=40" align=left></a> Tech Stack',
-        origins
-      )
-    ).toEqual({ alt: '', kind: 'icon', link: '#tech-stack', path: '/icon/microchip?size=40' });
-    expect(
-      core.parseImportedSnippet(
-        '- [![python](https://svg.xul.is/button/Python?icon=snake&variant=3)](https://github.com/xulbux/python) – Python CLI',
+        '[![python](https://svg.nx.fo/button/Python?icon=snake&variant=3)](https://github.com/xulbux/python)',
         origins
       )
     ).toEqual({
@@ -4268,7 +4244,30 @@ describe('builder pages & "Open in Builder" links', () => {
     });
     expect(
       core.parseImportedSnippet(
-        'https://svg.xul.is/builder/badge/npm/%40hono%2Fhono/v?alt=Hono+v4&link=https%3A%2F%2Fhono.dev',
+        '<a id="tech-stack" href="#tech-stack"><img src="https://svg.nx.fo/icon/microchip?size=40" align="left"></a>',
+        origins
+      )
+    ).toEqual({ alt: '', kind: 'icon', link: '#tech-stack', path: '/icon/microchip?size=40' });
+    expect(
+      core.parseImportedSnippet(
+        '## <a id="tech-stack" href="#tech-stack"><img src="https://svg.nx.fo/icon/microchip?size=40" align=left></a> Tech Stack',
+        origins
+      )
+    ).toEqual({ alt: '', kind: 'icon', link: '#tech-stack', path: '/icon/microchip?size=40' });
+    expect(
+      core.parseImportedSnippet(
+        '- [![python](https://svg.nx.fo/button/Python?icon=snake&variant=3)](https://github.com/xulbux/python) – Python CLI',
+        origins
+      )
+    ).toEqual({
+      alt: 'python',
+      kind: 'button',
+      link: 'https://github.com/xulbux/python',
+      path: '/button/Python?icon=snake&variant=3',
+    });
+    expect(
+      core.parseImportedSnippet(
+        'https://svg.nx.fo/builder/badge/npm/%40hono%2Fhono/v?alt=Hono+v4&link=https%3A%2F%2Fhono.dev',
         origins
       )
     ).toEqual({
@@ -4279,7 +4278,7 @@ describe('builder pages & "Open in Builder" links', () => {
     });
     expect(
       core.parseImportedSnippet(
-        'https://svg.xul.is/builder/stack?icons=ts,rust&alt=My+Stack',
+        'https://svg.nx.fo/builder/stack?icons=ts,rust&alt=My+Stack',
         origins
       )
     ).toEqual({ alt: 'My Stack', kind: 'stack', link: '', path: '/stack?icons=ts,rust' });
@@ -4290,35 +4289,35 @@ describe('builder pages & "Open in Builder" links', () => {
       path: '/btn/Try/Now?color=sky',
     });
     expect(
-      core.parseImportedSnippet('https://svg.xul.is/builder?path=%2Ficon%2Fzap', origins)
+      core.parseImportedSnippet('https://svg.nx.fo/builder?path=%2Ficon%2Fzap', origins)
     ).toEqual({ alt: '', kind: 'icon', link: '', path: '/icon/zap' });
 
     // Rejections (empty, oversized, external origins, backslash host tricks, bare builder landings, bad arities, unsafe link schemes):
     const invalidInputs = [
       '',
       '   ',
-      `https://svg.xul.is/stack/${'a,'.repeat(4100)}`,
+      `https://svg.nx.fo/stack/${'a,'.repeat(4100)}`,
       'hello world',
       'badge',
       'https://evil.com/badge/build/passing',
       '//evil.com/badge/build/passing',
       String.raw`/\evil.com/badge/build/passing`,
-      'https://svg.xul.is/docs/badges',
-      'https://svg.xul.is/icon',
-      'https://svg.xul.is/icon/a/b',
-      'https://svg.xul.is/stack/a/b',
-      'https://svg.xul.is/builder',
-      'https://svg.xul.is/builder/',
-      'https://svg.xul.is/builder/stack',
-      'https://svg.xul.is/builder/stack/',
-      'https://svg.xul.is/builder/badge?alt=OnlyAlt',
-      'https://svg.xul.is/builder/builder/badge',
-      'https://svg.xul.is/builder/icon/a/b',
-      'https://svg.xul.is/builder?path=%2Fbuilder%2Fbadge',
-      'https://svg.xul.is/builder?path=https%3A%2F%2Fevil.com%2Fbadge%2Fa%2Fb',
-      '[![x](https://svg.xul.is/badge/a/b)](javascript:alert(1))',
-      '<a href="data:text/html,hi"><img src="https://svg.xul.is/badge/a/b" /></a>',
-      '<a href="//evil.com"><img src="https://svg.xul.is/badge/a/b" /></a>',
+      'https://svg.nx.fo/docs/badges',
+      'https://svg.nx.fo/icon',
+      'https://svg.nx.fo/icon/a/b',
+      'https://svg.nx.fo/stack/a/b',
+      'https://svg.nx.fo/builder',
+      'https://svg.nx.fo/builder/',
+      'https://svg.nx.fo/builder/stack',
+      'https://svg.nx.fo/builder/stack/',
+      'https://svg.nx.fo/builder/badge?alt=OnlyAlt',
+      'https://svg.nx.fo/builder/builder/badge',
+      'https://svg.nx.fo/builder/icon/a/b',
+      'https://svg.nx.fo/builder?path=%2Fbuilder%2Fbadge',
+      'https://svg.nx.fo/builder?path=https%3A%2F%2Fevil.com%2Fbadge%2Fa%2Fb',
+      '[![x](https://svg.nx.fo/badge/a/b)](javascript:alert(1))',
+      '<a href="data:text/html,hi"><img src="https://svg.nx.fo/badge/a/b" /></a>',
+      '<a href="//evil.com"><img src="https://svg.nx.fo/badge/a/b" /></a>',
       '<div>not an img</div>',
     ];
     for (const invalid of invalidInputs) {
@@ -4492,8 +4491,8 @@ describe('builder pages & "Open in Builder" links', () => {
           assign(url: string) {
             assignedUrl = url;
           },
-          href: 'https://svg.xul.is/builder/badge',
-          origin: 'https://svg.xul.is',
+          href: 'https://svg.nx.fo/builder/badge',
+          origin: 'https://svg.nx.fo',
         },
         matchMedia: () => ({ addEventListener: noopDomAction, matches: false }),
         setTimeout(callback: () => void) {
@@ -4548,7 +4547,7 @@ describe('builder pages & "Open in Builder" links', () => {
     expect(importInputAttrs.has('aria-invalid')).toBe(false);
 
     // [3] Same-builder Markdown import with auto-default alt hydrates fields, keeps `altInput` clean, syncs URL, and closes:
-    importInput.value = '![deploy: live](https://svg.xul.is/badge/deploy/live)';
+    importInput.value = '![deploy: live](https://svg.nx.fo/badge/deploy/live)';
     for (const listener of importFormListeners.get('submit') ?? []) {
       listener({ preventDefault: noopDomAction });
     }
@@ -4559,66 +4558,63 @@ describe('builder pages & "Open in Builder" links', () => {
     expect(closedCount).toBe(1);
     expect(isImportTriggerFocused).toBe(true);
     scheduledTimers.at(-1)?.();
-    expect(replacedUrl).toBe('https://svg.xul.is/builder/badge/deploy/live');
+    expect(replacedUrl).toBe('https://svg.nx.fo/builder/badge/deploy/live');
 
     // [4] Same-builder linked Markdown import with custom alt & link populates both snippet override fields:
     importInput.value =
-      '[![Release Notes](https://svg.xul.is/badge/v2.4/stable)](https://xul.is/changelog)';
+      '[![Release Notes](https://svg.nx.fo/badge/v2.4/stable)](https://nx.fo/changelog)';
     for (const listener of importFormListeners.get('submit') ?? []) {
       listener({ preventDefault: noopDomAction });
     }
     expect(labelInput.value).toBe('v2.4');
     expect(valueInput.value).toBe('stable');
     expect(altInput.value).toBe('Release Notes');
-    expect(linkInput.value).toBe('https://xul.is/changelog');
+    expect(linkInput.value).toBe('https://nx.fo/changelog');
 
     // [5] Cross-builder import navigates directly to the canonical `/builder/<svg-path>` URL with metadata:
-    importInput.value =
-      '[![My Stack](https://svg.xul.is/stack/ts,rust:2?variant=2)](https://xul.is)';
+    importInput.value = '[![My Stack](https://svg.nx.fo/stack/ts,rust:2?variant=2)](https://nx.fo)';
     for (const listener of importFormListeners.get('submit') ?? []) {
       listener({ preventDefault: noopDomAction });
     }
     expect(assignedUrl).toBe(
-      'https://svg.xul.is/builder/stack/ts,rust:2?variant=2&alt=My+Stack&link=https%3A%2F%2Fxul.is'
+      'https://svg.nx.fo/builder/stack/ts,rust:2?variant=2&alt=My+Stack&link=https%3A%2F%2Fnx.fo'
     );
 
     // [6] `extractBuilderPrefillPath` handles deep `/builder/<svg-path>`, query-only prefills, legacy `?path=`, and clean landings:
     const badgeSchema = getBuilderSchema('badge');
     const serviceSchema = getBuilderSchema('service');
     const stackSchema = getBuilderSchema('stack');
-    expect(core.extractBuilderPrefillPath('https://svg.xul.is/builder/badge', badgeSchema)).toBe(
-      ''
-    );
-    expect(core.extractBuilderPrefillPath('https://svg.xul.is/builder/badge/', badgeSchema)).toBe(
+    expect(core.extractBuilderPrefillPath('https://svg.nx.fo/builder/badge', badgeSchema)).toBe('');
+    expect(core.extractBuilderPrefillPath('https://svg.nx.fo/builder/badge/', badgeSchema)).toBe(
       ''
     );
     expect(
       core.extractBuilderPrefillPath(
-        'https://svg.xul.is/builder/badge?alt=Custom&utm_source=gh',
+        'https://svg.nx.fo/builder/badge?alt=Custom&utm_source=gh',
         badgeSchema
       )
     ).toBe('');
     expect(
       core.extractBuilderPrefillPath(
-        'https://svg.xul.is/builder/badge?variant=3&color=neutral&icon=github&alt=Icon',
+        'https://svg.nx.fo/builder/badge?variant=3&color=neutral&icon=github&alt=Icon',
         badgeSchema
       )
     ).toBe('/badge?variant=3&color=neutral&icon=github');
     expect(
       core.extractBuilderPrefillPath(
-        'https://svg.xul.is/builder/stack?icons=ts,rust&alt=Stack',
+        'https://svg.nx.fo/builder/stack?icons=ts,rust&alt=Stack',
         stackSchema
       )
     ).toBe('/stack?icons=ts,rust');
     expect(
       core.extractBuilderPrefillPath(
-        'https://svg.xul.is/builder/badge/npm/%40hono%2Fhono/v?color=orange&alt=Hono',
+        'https://svg.nx.fo/builder/badge/npm/%40hono%2Fhono/v?color=orange&alt=Hono',
         serviceSchema
       )
     ).toBe('/badge/npm/%40hono%2Fhono/v?color=orange');
     expect(
       core.extractBuilderPrefillPath(
-        'https://svg.xul.is/builder/badge?path=%2Fbadge%2Fci%2Fgreen',
+        'https://svg.nx.fo/builder/badge?path=%2Fbadge%2Fci%2Fgreen',
         badgeSchema
       )
     ).toBe('/badge/ci/green');
@@ -4627,7 +4623,7 @@ describe('builder pages & "Open in Builder" links', () => {
   it('hydrates deep /builder/badge/:service/:target/:metric URLs on the service builder and resets to /builder/service on Clear or invalid preset', () => {
     // [1] Valid deep `/builder/badge/npm/%40hono%2Fhono/v?alt=Hono+v4` hydrates `target` + `alt` and resets to `/builder/service` on `Clear`:
     const valid = mountServiceBuilderAt(
-      'https://svg.xul.is/builder/badge/npm/%40hono%2Fhono/v?alt=Hono+v4'
+      'https://svg.nx.fo/builder/badge/npm/%40hono%2Fhono/v?alt=Hono+v4'
     );
     expect(valid.targetValue()).toBe('@hono/hono');
     expect(valid.altValue()).toBe('Hono v4');
@@ -4637,7 +4633,7 @@ describe('builder pages & "Open in Builder" links', () => {
 
     // [2] Unknown service preset `/builder/badge/not-a-service/pkg/v` falls back to example state,
     // surfaces warning, and cleans URL to `/builder/service`:
-    const invalid = mountServiceBuilderAt('https://svg.xul.is/builder/badge/not-a-service/pkg/v');
+    const invalid = mountServiceBuilderAt('https://svg.nx.fo/builder/badge/not-a-service/pkg/v');
     expect(invalid.targetValue()).toBe('react');
     expect(invalid.statusText()).toContain('does not match a valid preset or route');
     expect(invalid.replacedUrls).toEqual(['/builder/service']);
@@ -4722,11 +4718,11 @@ describe('builder pages & "Open in Builder" links', () => {
     expect(core.buildPath(stackSchema, { groups: 'ts js' }).path).toBe('/stack/ts,js');
 
     // [4] Ambiguous semicolonless HTML entities escape cleanly, and numeric character references unescape without double-escaping:
-    const copySnippets = core.buildSnippets('/badge/legal/ok', '&copy 2026', 'https://svg.xul.is');
+    const copySnippets = core.buildSnippets('/badge/legal/ok', '&copy 2026', 'https://svg.nx.fo');
     expect(copySnippets.html).toContain('alt="&amp;copy 2026"');
     const importedNumeric = core.parseImportedSnippet(
-      '<img src="https://svg.xul.is/badge/test/ok" alt="&#169; &#x1F680;" />',
-      ['https://svg.xul.is']
+      '<img src="https://svg.nx.fo/badge/test/ok" alt="&#169; &#x1F680;" />',
+      ['https://svg.nx.fo']
     );
     expect(importedNumeric?.alt).toBe('© 🚀');
   });

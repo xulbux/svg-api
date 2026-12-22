@@ -16,7 +16,7 @@ export const SITE_DESCRIPTION =
   'High-performance, zero-cold-start dynamic SVG engine on Cloudflare Workers.';
 
 /** Public hostname of the deployed Worker. */
-export const SITE_HOST = 'svg.xul.is';
+export const SITE_HOST = 'svg.nx.fo';
 
 /** Public origin of the deployed Worker. */
 export const SITE_ORIGIN = `https://${SITE_HOST}`;

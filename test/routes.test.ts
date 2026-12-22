@@ -161,17 +161,17 @@ describe('resolveColor', () => {
   });
 
   it('detects document navigation vs image embeds from headers', () => {
-    const imgReq = new Request('https://svg.xul.is/badge/test', {
+    const imgReq = new Request('https://svg.nx.fo/badge/test', {
       headers: { 'Sec-Fetch-Dest': 'image' },
     });
     expect(isDocumentNavigation(imgReq)).toBe(false);
 
-    const docReq = new Request('https://svg.xul.is/badge/test', {
+    const docReq = new Request('https://svg.nx.fo/badge/test', {
       headers: { 'Sec-Fetch-Dest': 'document' },
     });
     expect(isDocumentNavigation(docReq)).toBe(true);
 
-    const acceptHtmlReq = new Request('https://svg.xul.is/badge/test', {
+    const acceptHtmlReq = new Request('https://svg.nx.fo/badge/test', {
       headers: { Accept: 'text/html,application/xhtml+xml' },
     });
     expect(isDocumentNavigation(acceptHtmlReq)).toBe(true);
@@ -377,14 +377,14 @@ describe('HTTP helpers', () => {
     expect(sanitizeRedirectUrl(' https://www.npmjs.com/package/hono ')).toBe(
       'https://www.npmjs.com/package/hono'
     );
-    expect(sanitizeRedirectUrl('http://xul.is')).toBe('http://xul.is');
+    expect(sanitizeRedirectUrl('http://nx.fo')).toBe('http://nx.fo');
     for (const rawUrl of [
       'data:text/html,hello',
-      'mailto:hi@xul.is',
-      'ftp://xul.is',
+      'mailto:hi@nx.fo',
+      'ftp://nx.fo',
       'not a url',
       '',
-      'https://xul.is/a\nb',
+      'https://nx.fo/a\nb',
       'https://',
     ]) {
       expect(sanitizeRedirectUrl(rawUrl), rawUrl).toBeUndefined();
@@ -401,7 +401,7 @@ describe('HTTP helpers', () => {
   });
 });
 
-describe('Hono routes on svg.xul.is', () => {
+describe('Hono routes on svg.nx.fo', () => {
   it('exports only the default Worker handler from src/index.ts (regression: named value exports crashed workerd on startup)', async () => {
     const workerEntrypoint = await import('@/index');
     expect(Object.keys(workerEntrypoint)).toEqual(['default']);
@@ -443,7 +443,7 @@ describe('Hono routes on svg.xul.is', () => {
     const body = await badgesRes.text();
     expect(body).toContain('View Markdown');
     expect(body).toContain(
-      '<span class="hl-p">![</span><span class="hl-alt">Build</span><span class="hl-p">](</span><span class="hl-url">https://svg.xul.is/badge</span><span class="hl-path">/Build/Passing</span>'
+      '<span class="hl-p">![</span><span class="hl-alt">Build</span><span class="hl-p">](</span><span class="hl-url">https://svg.nx.fo/badge</span><span class="hl-path">/Build/Passing</span>'
     );
 
     const buttonsRes = await app.request('/docs/buttons', {}, TEST_ENV);
@@ -455,7 +455,7 @@ describe('Hono routes on svg.xul.is', () => {
     const servicesBody = await servicesRes.text();
     expect(servicesBody).toContain('Live Service Badges');
     expect(servicesBody).toContain(
-      '<span class="hl-p">![</span><span class="hl-alt">PyPI Version</span><span class="hl-p">](</span><span class="hl-url">https://svg.xul.is/badge</span><span class="hl-path">/pypi/xulbux/v</span><span class="hl-p">)</span>'
+      '<span class="hl-p">![</span><span class="hl-alt">PyPI Version</span><span class="hl-p">](</span><span class="hl-url">https://svg.nx.fo/badge</span><span class="hl-path">/pypi/xulbux/v</span><span class="hl-p">)</span>'
     );
 
     const sectionRes = await app.request('/docs/stack', {}, TEST_ENV);
@@ -766,7 +766,7 @@ describe('Hono routes on svg.xul.is', () => {
 
   it('renders standalone SVG icons under /icon/:icon', async () => {
     const iconRes = await app.request(
-      'https://svg.xul.is/icon/globe-code?color=violet&size=16&stroke=2.5&anim=none',
+      'https://svg.nx.fo/icon/globe-code?color=violet&size=16&stroke=2.5&anim=none',
       { headers: { 'Sec-Fetch-Dest': 'image' } },
       TEST_ENV
     );
@@ -780,7 +780,7 @@ describe('Hono routes on svg.xul.is', () => {
 
   it('renders single and grouped tech stack grids under /stack/:icons and horizontal/vertical quote cards under /quote/:author/:text', async () => {
     const stackRes = await app.request(
-      'https://svg.xul.is/stack/c,cpp,cs,rust,py,ts?perline=3&variant=1',
+      'https://svg.nx.fo/stack/c,cpp,cs,rust,py,ts?perline=3&variant=1',
       { headers: { 'Sec-Fetch-Dest': 'image' } },
       TEST_ENV
     );
@@ -789,7 +789,7 @@ describe('Hono routes on svg.xul.is', () => {
     expect(stackSvg).toContain('width="142" height="92"');
 
     const groupedStackRes = await app.request(
-      'https://svg.xul.is/stack/figma,ai,blender,ps,pr,ae:3|obsidian,notion,codepen,gtk,latex,regex:3?variant=2',
+      'https://svg.nx.fo/stack/figma,ai,blender,ps,pr,ae:3|obsidian,notion,codepen,gtk,latex,regex:3?variant=2',
       { headers: { 'Sec-Fetch-Dest': 'image' } },
       TEST_ENV
     );
@@ -797,7 +797,7 @@ describe('Hono routes on svg.xul.is', () => {
     expect(await groupedStackRes.text()).toContain('width="310" height="92"');
 
     const quoteRes = await app.request(
-      'https://svg.xul.is/quote/XulbuX/Who+says+programmers+are+boring%3F?color=indigo&variant=2&layout=vertical&size=lg',
+      'https://svg.nx.fo/quote/XulbuX/Who+says+programmers+are+boring%3F?color=indigo&variant=2&layout=vertical&size=lg',
       { headers: { 'Sec-Fetch-Dest': 'image' } },
       TEST_ENV
     );
@@ -808,7 +808,7 @@ describe('Hono routes on svg.xul.is', () => {
     expect(quoteSvg).toContain('rotate(180 12 12)');
 
     const typingRes = await app.request(
-      'https://svg.xul.is/typing/~%2Fdev+$/npm+test;npm+run+build?layout=ide&color=emerald&cursor=block&erase=select',
+      'https://svg.nx.fo/typing/~%2Fdev+$/npm+test;npm+run+build?layout=ide&color=emerald&cursor=block&erase=select',
       { headers: { 'Sec-Fetch-Dest': 'image' } },
       TEST_ENV
     );
@@ -817,7 +817,7 @@ describe('Hono routes on svg.xul.is', () => {
     expect(typingSvg).toContain('aria-label="~/dev $ npm test / npm run build"');
 
     const typeAliasRes = await app.request(
-      'https://svg.xul.is/type/Hello+World?frame=prompt&delete=fade&font=sans&center=true&typo=1',
+      'https://svg.nx.fo/type/Hello+World?frame=prompt&delete=fade&font=sans&center=true&typo=1',
       { headers: { 'Sec-Fetch-Dest': 'image' } },
       TEST_ENV
     );
@@ -1291,7 +1291,7 @@ describe('unexpected errors', () => {
 
   it('answers failing site routes with a branded 500 HTML page and non-HTML routes with plain-text 500', async () => {
     muteConsoleError();
-    const htmlRequest = new Request('https://svg.xul.is/docs');
+    const htmlRequest = new Request('https://svg.nx.fo/docs');
     vi.spyOn(htmlRequest.headers, 'get').mockImplementation(() => {
       throw new Error('header read failed');
     });
@@ -1308,8 +1308,8 @@ describe('unexpected errors', () => {
     expect(htmlBody).toContain('Back to Home');
 
     const nonHtmlUrls = [
-      'https://svg.xul.is/assets/site.css',
-      'https://svg.xul.is/robots.txt',
+      'https://svg.nx.fo/assets/site.css',
+      'https://svg.nx.fo/robots.txt',
     ] as const;
     const nonHtmlResponses = await Promise.all(
       nonHtmlUrls.map((nonHtmlUrl) => {
@@ -1336,14 +1336,14 @@ describe('unexpected errors', () => {
 
 describe('route & query parameter regressions', () => {
   it('strips URL fragments when reading raw pathnames and redirect query strings (regressions: #fragment leaked into trailing route segment, fragment query leaked into redirect)', async () => {
-    const response = await app.request('https://svg.xul.is/badge/status/ok#readme', {}, TEST_ENV);
+    const response = await app.request('https://svg.nx.fo/badge/status/ok#readme', {}, TEST_ENV);
     expect(response.status).toBe(200);
     expect(extractAriaLabel(await response.text())).toBe('status: ok');
 
     const [docsSlashRes, previewHashRes, builderHashRes] = await Promise.all([
-      app.request('https://svg.xul.is/docs/#section?leaked=1', {}, TEST_ENV),
-      app.request('https://svg.xul.is/preview#section?leaked=1', {}, TEST_ENV),
-      app.request('https://svg.xul.is/builder#section?leaked=1', {}, TEST_ENV),
+      app.request('https://svg.nx.fo/docs/#section?leaked=1', {}, TEST_ENV),
+      app.request('https://svg.nx.fo/preview#section?leaked=1', {}, TEST_ENV),
+      app.request('https://svg.nx.fo/builder#section?leaked=1', {}, TEST_ENV),
     ]);
     expect(docsSlashRes.status).toBe(301);
     expect(docsSlashRes.headers.get('Location')).toBe('/docs');
@@ -1501,9 +1501,9 @@ describe('route & query parameter regressions', () => {
     expect(bareBuilderRes.status).toBe(200);
     expect(bareBuilderRes.headers.get('X-Robots-Tag')).toBeNull();
     expect(bareHtml).not.toContain('<meta name="robots" content="noindex" />');
-    expect(bareHtml).toContain('<link rel="canonical" href="https://svg.xul.is/builder/badge" />');
+    expect(bareHtml).toContain('<link rel="canonical" href="https://svg.nx.fo/builder/badge" />');
     expect(bareHtml).toContain(
-      '<meta property="og:url" content="https://svg.xul.is/builder/badge" />'
+      '<meta property="og:url" content="https://svg.nx.fo/builder/badge" />'
     );
     expect(bareHtml).toContain('application/ld+json');
   });

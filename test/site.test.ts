@@ -276,9 +276,9 @@ const COLOR_TOKEN_DEFINITION_RX = /(?<name>--c-[\w-]+):/g;
 const INLINE_SVG_ROUTE_CODE_RX =
   /<code[^>]*>(?<path>\/(?:badge|btn|button|icon|quote|stack|type|typing)\/[^<\s]+)<\/code>/g;
 
-/** Matches level-2 Markdown headings carrying an anchored `svg.xul.is/icon/<slug>` image. */
+/** Matches level-2 Markdown headings carrying an anchored `svg.nx.fo/icon/<slug>` image. */
 const MD_H2_ICON_HEADING_RX =
-  /^## <a href="#(?<anchor>[\w-]+)"><img src="https:\/\/svg\.xul\.is\/icon\/(?<icon>[\w-]+)\?[^"]*" align="left" \/><\/a>(?<title>.+)$/gm;
+  /^## <a href="#(?<anchor>[\w-]+)"><img src="https:\/\/svg\.nx\.fo\/icon\/(?<icon>[\w-]+)\?[^"]*" align="left" \/><\/a>(?<title>.+)$/gm;
 
 /** Matches every level-2 Markdown heading line. */
 const MD_H2_LINE_RX = /^## .+$/gm;
@@ -293,9 +293,9 @@ const MD_PNPM_SCRIPT_RX = /\bpnpm run (?<script>[\w:-]+)/g;
 const MD_REPO_PATH_SPAN_RX =
   /`(?<relPath>(?:assets|src|test|scripts|\.github|\.agents)(?:\/[\w.-]+)+\/?)`/g;
 
-/** Matches badge `<img … src="https://svg.xul.is/badge/…" />` tags inside the `README.md` hero block. */
+/** Matches badge `<img … src="https://svg.nx.fo/badge/…" />` tags inside the `README.md` hero block. */
 const README_HERO_BADGE_IMG_RX =
-  /<img\s+(?<attrs>[^>]*\bsrc="https:\/\/svg\.xul\.is\/badge\/[^"]+"[^>]*)\/>/g;
+  /<img\s+(?<attrs>[^>]*\bsrc="https:\/\/svg\.nx\.fo\/badge\/[^"]+"[^>]*)\/>/g;
 
 /** Matches named `import { … } from '@/…'` statements inside Markdown code examples. */
 const MD_TS_IMPORT_RX = /import\s*\{(?<specifiers>[^}]+)\}\s*from\s*'(?<modulePath>@\/[\w/-]+)';/g;
@@ -329,8 +329,8 @@ const MD_ROUTE_ALIAS_WILDCARD_RX = /`(?<wildcard>\/[\w-]+\/\*)`/g;
 /** Matches backticked identifier tokens inside a Markdown table cell. */
 const MD_INLINE_CODE_TOKEN_RX = /`(?<token>[\w-]+)`/g;
 
-/** Matches every `https://svg.xul.is` URL across Markdown and YAML files. */
-const MD_SITE_URL_RX = /(?<url>https:\/\/svg\.xul\.is[^\s"')<>]*)/g;
+/** Matches every `https://svg.nx.fo` URL across Markdown and YAML files. */
+const MD_SITE_URL_RX = /(?<url>https:\/\/svg\.nx\.fo[^\s"')<>]*)/g;
 
 /** Matches `blob/main/<path>[#<anchor>]` repository file URLs. */
 const MD_REPO_BLOB_URL_RX =
@@ -763,7 +763,7 @@ function assertReferencedScriptsAndPathsExist(
   expect(checkedPaths).toBeGreaterThan(0);
 }
 
-/** Request a `https://svg.xul.is` non-SVG page URL, following a single `301` canonical redirect when present. */
+/** Request a `https://svg.nx.fo` non-SVG page URL, following a single `301` canonical redirect when present. */
 async function resolveSitePageResponse(
   rawUrl: string
 ): Promise<{ fragment: string; html: string; rawUrl: string; status: number }> {
@@ -784,7 +784,7 @@ async function resolveSitePageResponse(
   };
 }
 
-/** Verify every `https://svg.xul.is` SVG/page URL and `${REPO_GITHUB_URL}/blob/main/…` link resolves cleanly. */
+/** Verify every `https://svg.nx.fo` SVG/page URL and `${REPO_GITHUB_URL}/blob/main/…` link resolves cleanly. */
 async function assertSiteAndRepoUrlsResolve(
   repoRoot: string,
   docsWithNames: readonly (readonly [name: string, text: string])[],
@@ -1662,7 +1662,7 @@ describe('documentation drift guards', () => {
   it('uses path-only route pills on every page', () => {
     for (const page of renderAllPages()) {
       expect(page.html, page.path).not.toMatch(
-        /<span class="route-method">GET<\/span>(?:https?:\/\/|svg\.xul\.is)/
+        /<span class="route-method">GET<\/span>(?:https?:\/\/|svg\.nx\.fo)/
       );
     }
   });
@@ -2960,7 +2960,7 @@ describe('repository & OSS Markdown drift guards', () => {
     assertContributingDownloadAndPlaceholderSpecs(contributingMd);
     assertContributingScriptsEngineAndIcons(contributingMd, serviceRequestYml, packageJson);
 
-    // [4] Scripts, concrete file/directory paths, live `svg.xul.is` URLs, and GitHub blob links across all OSS files:
+    // [4] Scripts, concrete file/directory paths, live `svg.nx.fo` URLs, and GitHub blob links across all OSS files:
     assertReferencedScriptsAndPathsExist(
       repoRoot,
       [

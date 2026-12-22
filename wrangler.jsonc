@@ -12,6 +12,6 @@
     { "type": "Text", "globs": ["**/*.css", "**/*.client.js", "**/*.iconpack"], "fallthrough": true }
   ],
   "routes": [
-    { "pattern": "svg.xul.is", "custom_domain": true }
+    { "pattern": "svg.nx.fo", "custom_domain": true }
   ]
 }

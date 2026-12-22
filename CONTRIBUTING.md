@@ -1,10 +1,10 @@
 # Contributing to SVG API
 
-Thanks for contributing to [**SVG API**](https://svg.xul.is)!
+Thanks for contributing to [**SVG API**](https://svg.nx.fo)!
 
 <br>
 
-## <a href="#table-of-contents"><img src="https://svg.xul.is/icon/list?size=32&stroke=2" align="left" /></a>Table of Contents
+## <a href="#table-of-contents"><img src="https://svg.nx.fo/icon/list?size=32&stroke=2" align="left" /></a>Table of Contents
 
 -   [Ways to Contribute](#ways-to-contribute)
 -   [Getting Started](#getting-started)
@@ -16,7 +16,7 @@ Thanks for contributing to [**SVG API**](https://svg.xul.is)!
 <br>
 <br>
 
-## <a href="#ways-to-contribute"><img src="https://svg.xul.is/icon/compass?size=32&stroke=2" align="left" /></a>Ways to Contribute
+## <a href="#ways-to-contribute"><img src="https://svg.nx.fo/icon/compass?size=32&stroke=2" align="left" /></a>Ways to Contribute
 
 -   **Service Presets:** Live badges for public, token-free registries and platforms.
 -   **Bug Fixes:** Rendering, parser, or builder fixes paired with a regression test.
@@ -28,7 +28,7 @@ Thanks for contributing to [**SVG API**](https://svg.xul.is)!
 
 <br>
 
-## <a href="#getting-started"><img src="https://svg.xul.is/icon/rocket?size=32&stroke=2" align="left" /></a>Getting Started
+## <a href="#getting-started"><img src="https://svg.nx.fo/icon/rocket?size=32&stroke=2" align="left" /></a>Getting Started
 
 -   **Node.js:** `>= 26`
 -   **Package Manager:** **pnpm** (never `npm`, `npx`, or `yarn`)
@@ -43,7 +43,7 @@ pnpm run check   # Format, lint, type-check, test & dry-run bundle
 
 <br>
 
-## <a href="#adding-a-service-preset"><img src="https://svg.xul.is/icon/plug?size=32&stroke=2" align="left" /></a>Adding a Service Preset
+## <a href="#adding-a-service-preset"><img src="https://svg.nx.fo/icon/plug?size=32&stroke=2" align="left" /></a>Adding a Service Preset
 
 Presets serve `/badge/:service/[:owner/]:target/:metric` from public upstream APIs:
 
@@ -100,7 +100,7 @@ Presets serve `/badge/:service/[:owner/]:target/:metric` from public upstream AP
 
 <br>
 
-## <a href="#icons--tech-stack"><img src="https://svg.xul.is/icon/shapes?size=32&stroke=2" align="left" /></a>Icons & Tech Stack
+## <a href="#icons--tech-stack"><img src="https://svg.nx.fo/icon/shapes?size=32&stroke=2" align="left" /></a>Icons & Tech Stack
 
 Icons resolve from four bundled sets in `src/svg/icons.ts`:
 
@@ -113,7 +113,7 @@ Icons resolve from four bundled sets in `src/svg/icons.ts`:
 
 <br>
 
-## <a href="#code-style--gotchas"><img src="https://svg.xul.is/icon/shield-check?size=32&stroke=2" align="left" /></a>Code Style & Gotchas
+## <a href="#code-style--gotchas"><img src="https://svg.nx.fo/icon/shield-check?size=32&stroke=2" align="left" /></a>Code Style & Gotchas
 
 -   **Strict Types:** No `any` (narrow `unknown`) and no `@ts-ignore` (only `@ts-expect-error` with a reason).
 -   **Naming & Structure:** Descriptive variable names (no single-letter names except `i`, `j`, `n`), `is`/`has` boolean prefixes, plain `function` declarations (no classes), sorted keys, and JSDoc on exports.
@@ -125,6 +125,6 @@ Icons resolve from four bundled sets in `src/svg/icons.ts`:
 
 <br>
 
-## <a href="#submitting-a-pull-request"><img src="https://svg.xul.is/icon/git-pull-request?size=32&stroke=2" align="left" /></a>Submitting a Pull Request
+## <a href="#submitting-a-pull-request"><img src="https://svg.nx.fo/icon/git-pull-request?size=32&stroke=2" align="left" /></a>Submitting a Pull Request
 
 Branch from `main`, add tests in `test/`, pass `pnpm run check`, and open a PR with sample paths (squash-merged into `main`). Contributions are licensed under the [**MIT License**](LICENSE).

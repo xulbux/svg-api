@@ -6,14 +6,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Check [Encoding Path Segments](https://svg.xul.is/docs#encoding-path-segments) first if `+` or `%` behaved unexpectedly.
+        Check [Encoding Path Segments](https://svg.nx.fo/docs#encoding-path-segments) first if `+` or `%` behaved unexpectedly.
 
   - type: input
     id: url
     attributes:
       label: Affected URL
       description: Paste the SVG or page URL reproducing the issue.
-      placeholder: https://svg.xul.is/badge/…
+      placeholder: https://svg.nx.fo/badge/…
     validations:
       required: true
 

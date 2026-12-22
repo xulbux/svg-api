@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: API Documentation
-    url: https://svg.xul.is/docs
+    url: https://svg.nx.fo/docs
     about: Check route syntax, + vs %2B encoding, parameters, and presets first.
