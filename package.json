@@ -4,9 +4,17 @@
   "private": true,
   "description": "High-performance, zero-cold-start dynamic SVG engine on Cloudflare Workers.",
   "homepage": "https://svg.nx.fo",
-  "author": { "name": "XulbuX", "email": "hi@nx.fo" },
-  "repository": { "type": "git", "url": "https://github.com/xulbux/svg-api" },
-  "bugs": { "url": "https://github.com/xulbux/svg-api/issues" },
+  "author": {
+    "name": "XulbuX",
+    "email": "hi@nx.fo"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xulbux/svg-api"
+  },
+  "bugs": {
+    "url": "https://github.com/xulbux/svg-api/issues"
+  },
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -23,14 +31,16 @@
     "test:watch": "pnpm run build:client && vitest",
     "type-check": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.client.json"
   },
-  "engines": { "node": ">=26" },
+  "engines": {
+    "node": ">=26"
+  },
   "packageManager": "pnpm@12.15.0",
   "dependencies": {
-    "@iconify-json/devicon-plain": "^1.2.62",
+    "@iconify-json/devicon-plain": "^1.2.84",
     "@iconify-json/file-icons": "^1.2.2",
-    "@iconify-json/simple-icons": "^1.2.100",
+    "@iconify-json/simple-icons": "^1.2.107",
     "hono": "^4.13.20",
-    "lucide-static": "^1.57.0",
+    "lucide-static": "^1.94.0",
     "opentype.js": "^2.0.0"
   },
   "devDependencies": {
