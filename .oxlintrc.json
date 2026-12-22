@@ -96,6 +96,8 @@
         "vitest/no-conditional-expect": "off",
         "vitest/no-hooks": "off",
         "vitest/no-importing-vitest-globals": "off",
+        "vitest/padding-around-all": "off",
+        "vitest/padding-around-expect-groups": "off",
         "vitest/prefer-called-times": "off",
         "vitest/prefer-describe-function-title": "off",
         "vitest/prefer-expect-assertions": "off",
