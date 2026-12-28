@@ -34,7 +34,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.31.0",
   "dependencies": {
     "@iconify-json/devicon-plain": "^1.2.86",
     "@iconify-json/file-icons": "^1.2.2",

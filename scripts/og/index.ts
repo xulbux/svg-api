@@ -25,11 +25,15 @@ async function hasMatchingSourceDigest(outputPath: string, sourceDigest: string)
   }
 }
 
-/** Downsample `assets/icon.png` into `dist/client/favicon.png` (`FAVICON_PNG_SIZE`) when its digest changes. */
-async function buildFaviconPng(repoRoot: string): Promise<void> {
-  const brandIconPngPath = path.resolve(repoRoot, 'assets', 'icon.png');
-  const faviconPngOutputPath = path.resolve(repoRoot, 'dist', 'client', 'favicon.png');
-  const rawIconBytes = await readFile(brandIconPngPath);
+/** Downsample `assets/<sourceName>` into `dist/client/<outputName>` (`FAVICON_PNG_SIZE`) when its digest changes. */
+async function buildDownsampledFaviconPng(
+  repoRoot: string,
+  sourceName: string,
+  outputName: string
+): Promise<void> {
+  const sourcePngPath = path.resolve(repoRoot, 'assets', sourceName);
+  const faviconPngOutputPath = path.resolve(repoRoot, 'dist', 'client', outputName);
+  const rawIconBytes = await readFile(sourcePngPath);
   const sourceDigest = createHash('sha256').update(rawIconBytes).digest('hex');
   if (await hasMatchingSourceDigest(faviconPngOutputPath, sourceDigest)) {
     return;
@@ -41,7 +45,7 @@ async function buildFaviconPng(repoRoot: string): Promise<void> {
   const decodedIcon = decodePngToRgba(rawIconBytes);
   if (decodedIcon.width !== BRAND_ICON_PNG_SIZE || decodedIcon.height !== BRAND_ICON_PNG_SIZE) {
     throw new Error(
-      `Expected assets/icon.png to be ${BRAND_ICON_PNG_SIZE}x${BRAND_ICON_PNG_SIZE}, got ${decodedIcon.width}x${decodedIcon.height}`
+      `Expected assets/${sourceName} to be ${BRAND_ICON_PNG_SIZE}x${BRAND_ICON_PNG_SIZE}, got ${decodedIcon.width}x${decodedIcon.height}`
     );
   }
   const resampledCanvas = resampleRgbaArea(decodedIcon, FAVICON_PNG_SIZE, FAVICON_PNG_SIZE);
@@ -72,7 +76,7 @@ async function buildOgCardPng(repoRoot: string, liveOg: LiveOgModule): Promise<v
 // -------------------------------------- PUBLIC API -------------------------------------
 
 /**
- * Rebuild `dist/client/favicon.png` (from `assets/icon.png`) and `dist/client/og.png` (from `renderOgImageSvg()`) when their source digests change.
+ * Rebuild `dist/client/favicon-dark.png`, `dist/client/favicon-light.png`, `dist/client/icon.png`, and `dist/client/og.png` when digests change.
  * @param repoRoot            Absolute repository root directory.
  * @param evaluateLiveOgSvg   Loader returning the evaluated `src/site/seo.ts` OpenGraph exports.
  */
@@ -80,8 +84,12 @@ export async function buildBrandRasterAssets(
   repoRoot: string,
   evaluateLiveOgSvg: () => Promise<LiveOgModule>
 ): Promise<void> {
-  // Build `favicon.png` first so `@bundles/favicon.png` exists on fresh clones before evaluating `src/site/seo.ts`:
-  await buildFaviconPng(repoRoot);
+  // Build downsampled brand PNGs first so `@bundles/*.png` exist before evaluating `src/site/seo.ts`:
+  await Promise.all([
+    buildDownsampledFaviconPng(repoRoot, 'icon.png', 'icon.png'),
+    buildDownsampledFaviconPng(repoRoot, 'logo-dark.png', 'favicon-dark.png'),
+    buildDownsampledFaviconPng(repoRoot, 'logo-light.png', 'favicon-light.png'),
+  ]);
   const liveOg = await evaluateLiveOgSvg();
   await buildOgCardPng(repoRoot, liveOg);
 }

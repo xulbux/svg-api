@@ -171,12 +171,20 @@ export function PageLayout(props: PageLayoutProps): HtmlFragment {
             rel="icon"
             type="image/png"
             sizes={`${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}`}
-            href="/favicon.png"
+            href="/favicon-light.png"
+            media="(prefers-color-scheme: light)"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes={`${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}`}
+            href="/favicon-dark.png"
+            media="(prefers-color-scheme: dark)"
           />
           <link
             rel="apple-touch-icon"
             sizes={`${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}`}
-            href="/favicon.png"
+            href="/icon.png"
           />
           <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
           <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM documentation" />

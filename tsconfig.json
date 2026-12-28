@@ -16,6 +16,7 @@
     "noUnusedParameters": true,
     "paths": {
       "@/*": ["./src/*"],
+      "@assets/*": ["./assets/*"],
       "@bundles/*": ["./dist/client/*"],
       "@scripts/*": ["./scripts/*"]
     },

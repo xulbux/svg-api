@@ -4,7 +4,7 @@
  * Generates `/robots.txt`, `/sitemap.xml`, `/llms.txt`, Schema.org JSON-LD metadata, and the vector OpenGraph card (`/og.svg`).
  */
 
-import faviconPngBuffer from '@bundles/favicon.png';
+import brandIconPngBuffer from '@bundles/icon.png';
 import { ISOLUX_GRAY, ISOLUX_SYNTAX, OG_CARD_SURFACE, WHITE } from '@/config/palette';
 import { SERVICES_CONFIG } from '@/config/services';
 import {
@@ -163,7 +163,7 @@ export { FAVICON_PNG_SIZE } from '@/config/site';
  */
 export function renderOgImageSvg(): string {
   if (ogImageSvgCache === undefined) {
-    const brandIconHref = `data:image/png;base64,${encodeBytesToBase64(faviconPngBuffer)}`;
+    const brandIconHref = `data:image/png;base64,${encodeBytesToBase64(brandIconPngBuffer)}`;
     const ogLabels: string[] = [];
     for (const page of BUILDER_PAGES) {
       ogLabels.push(page.ogLabel);

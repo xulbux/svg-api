@@ -132,9 +132,9 @@ export interface DecodedPng {
 
 /** Brand icon and favicon dimensions evaluated from `src/config/site.ts` at build time. */
 export interface BrandSiteConfig {
-  /** Required square pixel dimension of `assets/icon.png`. */
+  /** Required square pixel dimension of `assets/*.png` brand icons. */
   BRAND_ICON_PNG_SIZE: number;
-  /** Square pixel dimension of generated `dist/client/favicon.png`. */
+  /** Square pixel dimension of generated `dist/client/favicon-*.png` and `dist/client/icon.png`. */
   FAVICON_PNG_SIZE: number;
 }
 

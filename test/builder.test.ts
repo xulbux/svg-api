@@ -2819,7 +2819,7 @@ describe('builder pages & "Open in Builder" links', () => {
     });
     expect(resolveBuilderTarget('/icon/a/b')).toBeUndefined();
     expect(resolveBuilderTarget('/badge/a/b/c/d')).toBeUndefined();
-    expect(resolveBuilderTarget('/favicon.png')).toBeUndefined();
+    expect(resolveBuilderTarget('/favicon-dark.png')).toBeUndefined();
     expect(resolveBuilderTarget('https://evil.com/badge/a/b')).toBeUndefined();
     expect(resolveBuilderTarget('//evil.com/badge/a/b')).toBeUndefined();
     expect(resolveBuilderTarget('/quote/Hi?layout=vertical')?.href).toBe(

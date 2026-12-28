@@ -36,10 +36,10 @@ export const REPO_GITHUB_URL = 'https://github.com/xulbux/svg-api';
 /** Fallback redirect destination for invalid service badge routes. */
 export const FALLBACK_REDIRECT_URL = AUTHOR_WEBSITE_URL;
 
-/** Required square pixel dimension of the canonical `assets/icon.png` brand icon. */
+/** Required square pixel dimension of the canonical `assets/*.png` brand icons and `/logo-*.png` marks. */
 export const BRAND_ICON_PNG_SIZE = 512;
 
-/** Square pixel dimension of the raster `/favicon.png` (sized for search engines and touch icons). */
+/** Square pixel dimension of the rasterized `/favicon-dark.png`, `/favicon-light.png`, and `/icon.png` assets. */
 export const FAVICON_PNG_SIZE = 192;
 
 /** Default environment bindings (bare `app.request()` calls and network-free docs previews). */

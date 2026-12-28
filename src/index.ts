@@ -5,7 +5,11 @@
  * versioned static assets, registered SVG routes, smart document redirects, and Tier-2 SVG edge caching.
  */
 
-import faviconPngBuffer from '@bundles/favicon.png';
+import logoDarkPngBuffer from '@assets/logo-dark.png';
+import logoLightPngBuffer from '@assets/logo-light.png';
+import faviconDarkPngBuffer from '@bundles/favicon-dark.png';
+import faviconLightPngBuffer from '@bundles/favicon-light.png';
+import brandIconPngBuffer from '@bundles/icon.png';
 import ogImagePngBuffer from '@bundles/og.png';
 import type { Context, MiddlewareHandler, Next } from 'hono';
 import { Hono } from 'hono';
@@ -177,10 +181,15 @@ const PLAIN_ERROR_HEADERS: Readonly<Record<string, string>> = {
 
 /** Non-HTML root routes (favicons, social cards, and crawler documents) that keep plain-text error responses. */
 const NON_HTML_ROOT_PATHS: readonly string[] = [
+  '/favicon-dark.png',
+  '/favicon-light.png',
   '/favicon.ico',
   '/favicon.png',
   '/favicon.svg',
+  '/icon.png',
   '/llms.txt',
+  '/logo-dark.png',
+  '/logo-light.png',
   '/og.png',
   '/og.svg',
   '/robots.txt',
@@ -212,8 +221,20 @@ const DOCUMENT_CACHE: Record<string, MemoizedDocument> = Object.create(null) as 
 /** Pending uncached SVG renders keyed by normalized cache key so concurrent identical misses render once. */
 const IN_FLIGHT_SVG_RENDERS = new Map<string, Promise<PreparedSvgRender>>();
 
-/** Lazily computed entity tag of the bundled `/favicon.png` raster icon. */
-let faviconPngEtag: string | undefined = undefined;
+/** Lazily computed entity tag of the bundled `/favicon-dark.png` raster icon. */
+let faviconDarkPngEtag: string | undefined = undefined;
+
+/** Lazily computed entity tag of the bundled `/favicon-light.png` raster icon. */
+let faviconLightPngEtag: string | undefined = undefined;
+
+/** Lazily computed entity tag of the bundled `/logo-dark.png` full-resolution brand mark. */
+let logoDarkPngEtag: string | undefined = undefined;
+
+/** Lazily computed entity tag of the bundled `/logo-light.png` full-resolution brand mark. */
+let logoLightPngEtag: string | undefined = undefined;
+
+/** Lazily computed entity tag of the bundled `/icon.png` raster app icon (with base). */
+let brandIconPngEtag: string | undefined = undefined;
 
 /** Lazily computed entity tag of the bundled `/og.png` social card. */
 let ogImagePngEtag: string | undefined = undefined;
@@ -485,7 +506,7 @@ function handleSvgRoute(context: AppContext): Response | Promise<Response> {
     : responsePromise;
 }
 
-/** Serve a bundled binary PNG asset (e.g., `/favicon.png` or `/og.png`) with `ETag` revalidation. */
+/** Serve a bundled binary PNG asset (e.g., `/favicon-dark.png` or `/og.png`) with `ETag` revalidation. */
 function buildBundledPngResponse(
   context: AppContext,
   pngBuffer: ArrayBuffer,
@@ -502,16 +523,40 @@ function buildBundledPngResponse(
   });
 }
 
-/** Handle `/favicon.png` with the rasterized RGBA brand icon. */
-function handleFaviconPngRoute(context: AppContext): Response {
-  faviconPngEtag ??= computeBytesEtag(faviconPngBuffer);
-  return buildBundledPngResponse(context, faviconPngBuffer, faviconPngEtag);
+/** Handle `/favicon-dark.png` with the dark-theme rasterized RGBA brand mark. */
+function handleFaviconDarkPngRoute(context: AppContext): Response {
+  faviconDarkPngEtag ??= computeBytesEtag(faviconDarkPngBuffer);
+  return buildBundledPngResponse(context, faviconDarkPngBuffer, faviconDarkPngEtag);
 }
 
-/** Permanently redirect legacy favicon paths to `/favicon.png` with edge caching. */
+/** Handle `/favicon-light.png` with the light-theme rasterized RGBA brand mark. */
+function handleFaviconLightPngRoute(context: AppContext): Response {
+  faviconLightPngEtag ??= computeBytesEtag(faviconLightPngBuffer);
+  return buildBundledPngResponse(context, faviconLightPngBuffer, faviconLightPngEtag);
+}
+
+/** Handle `/logo-dark.png` with the full-resolution dark-theme RGBA brand mark. */
+function handleLogoDarkPngRoute(context: AppContext): Response {
+  logoDarkPngEtag ??= computeBytesEtag(logoDarkPngBuffer);
+  return buildBundledPngResponse(context, logoDarkPngBuffer, logoDarkPngEtag);
+}
+
+/** Handle `/logo-light.png` with the full-resolution light-theme RGBA brand mark. */
+function handleLogoLightPngRoute(context: AppContext): Response {
+  logoLightPngEtag ??= computeBytesEtag(logoLightPngBuffer);
+  return buildBundledPngResponse(context, logoLightPngBuffer, logoLightPngEtag);
+}
+
+/** Handle `/icon.png` with the rasterized RGBA brand icon (with base, used for touch icons). */
+function handleBrandIconPngRoute(context: AppContext): Response {
+  brandIconPngEtag ??= computeBytesEtag(brandIconPngBuffer);
+  return buildBundledPngResponse(context, brandIconPngBuffer, brandIconPngEtag);
+}
+
+/** Permanently redirect legacy favicon paths (`/favicon.ico`, `/favicon.png`, `/favicon.svg`) to `/favicon-dark.png` with edge caching. */
 function handleFaviconRedirectRoute(): Response {
   return buildPermanentRedirectResponse(
-    '/favicon.png',
+    '/favicon-dark.png',
     `public, max-age=${FAVICON_TTL_SECONDS}, s-maxage=${FAVICON_TTL_SECONDS}`
   );
 }
@@ -726,7 +771,12 @@ app.use('*', guardRequestUrlLength);
 
 // [2] Website pages, discovery metadata, and static assets:
 app.get('/', handleRootRoute);
-app.get('/favicon.png', handleFaviconPngRoute);
+app.get('/favicon-dark.png', handleFaviconDarkPngRoute);
+app.get('/favicon-light.png', handleFaviconLightPngRoute);
+app.get('/logo-dark.png', handleLogoDarkPngRoute);
+app.get('/logo-light.png', handleLogoLightPngRoute);
+app.get('/icon.png', handleBrandIconPngRoute);
+app.get('/favicon.png', handleFaviconRedirectRoute);
 app.get('/favicon.ico', handleFaviconRedirectRoute);
 app.get('/favicon.svg', handleFaviconRedirectRoute);
 app.get('/og.png', handleOgImagePngRoute);

@@ -883,34 +883,66 @@ function inflateIdatScanlines(pngBuffer: Buffer): Buffer {
   return inflateSync(Buffer.concat(idatChunks));
 }
 
-/** Verify `assets/icon.png` is the single SSOT brand asset across `README.md`, `/favicon.*`, and `/og.*`, plus `LICENSE` notices. */
+/** Verify `assets/` brand icons, rasterized `favicon-{dark,light}.png` + `icon.png`, `/og.*`, `README.md`, and `LICENSE` notices stay aligned. */
 function assertBrandAssetsAndLicenseParity(
   repoRoot: string,
   readmeMd: string,
   licenseTxt: string
 ): void {
-  expect(readdirSync(path.resolve(repoRoot, 'assets'))).toEqual(['icon.png']);
+  expect(readdirSync(path.resolve(repoRoot, 'assets'))).toEqual([
+    'icon.png',
+    'logo-dark.png',
+    'logo-light.png',
+  ]);
   expect(existsSync(path.resolve(repoRoot, 'src', 'assets', 'og.png'))).toBe(false);
 
-  const brandIconBytes = readFileSync(path.resolve(repoRoot, 'assets', 'icon.png'));
-  const decodedBrandIcon = decodePngToRgba(brandIconBytes);
-  expect(decodedBrandIcon.width).toBe(BRAND_ICON_PNG_SIZE);
-  expect(decodedBrandIcon.height).toBe(BRAND_ICON_PNG_SIZE);
-  expect(decodedBrandIcon.pixels[3]).toBe(0); // Transparent `(0, 0)` squircle corner.
+  for (const assetName of ['icon.png', 'logo-dark.png', 'logo-light.png']) {
+    const iconBytes = readFileSync(path.resolve(repoRoot, 'assets', assetName));
+    const decodedIcon = decodePngToRgba(iconBytes);
+    expect(decodedIcon.width, assetName).toBe(BRAND_ICON_PNG_SIZE);
+    expect(decodedIcon.height, assetName).toBe(BRAND_ICON_PNG_SIZE);
+    expect(decodedIcon.pixels[3], assetName).toBe(0); // Transparent `(0, 0)` corner.
+  }
 
-  const faviconPngBuffer = readFileSync(path.resolve(repoRoot, 'dist', 'client', 'favicon.png'));
-  const decodedFavicon = decodePngToRgba(faviconPngBuffer);
-  expect(decodedFavicon.width).toBe(FAVICON_PNG_SIZE);
-  expect(decodedFavicon.height).toBe(FAVICON_PNG_SIZE);
-  expect(decodedFavicon.pixels[3]).toBe(0);
-  const faviconExpectedDigest = createHash('sha256').update(brandIconBytes).digest('hex');
-  expect(faviconPngBuffer.toString('latin1')).toContain(
-    `Comment\0src-sha256=${faviconExpectedDigest}`
+  const brandIconBytes = readFileSync(path.resolve(repoRoot, 'assets', 'icon.png'));
+  const darkLogoBytes = readFileSync(path.resolve(repoRoot, 'assets', 'logo-dark.png'));
+  const lightLogoBytes = readFileSync(path.resolve(repoRoot, 'assets', 'logo-light.png'));
+
+  const iconPngBuffer = readFileSync(path.resolve(repoRoot, 'dist', 'client', 'icon.png'));
+  const decodedTouchIcon = decodePngToRgba(iconPngBuffer);
+  expect(decodedTouchIcon.width).toBe(FAVICON_PNG_SIZE);
+  expect(decodedTouchIcon.height).toBe(FAVICON_PNG_SIZE);
+  expect(decodedTouchIcon.pixels[3]).toBe(0);
+  const iconExpectedDigest = createHash('sha256').update(brandIconBytes).digest('hex');
+  expect(iconPngBuffer.toString('latin1')).toContain(`Comment\0src-sha256=${iconExpectedDigest}`);
+
+  const faviconDarkPngBuffer = readFileSync(
+    path.resolve(repoRoot, 'dist', 'client', 'favicon-dark.png')
+  );
+  const decodedDarkFavicon = decodePngToRgba(faviconDarkPngBuffer);
+  expect(decodedDarkFavicon.width).toBe(FAVICON_PNG_SIZE);
+  expect(decodedDarkFavicon.height).toBe(FAVICON_PNG_SIZE);
+  expect(decodedDarkFavicon.pixels[3]).toBe(0);
+  const faviconDarkExpectedDigest = createHash('sha256').update(darkLogoBytes).digest('hex');
+  expect(faviconDarkPngBuffer.toString('latin1')).toContain(
+    `Comment\0src-sha256=${faviconDarkExpectedDigest}`
+  );
+
+  const faviconLightPngBuffer = readFileSync(
+    path.resolve(repoRoot, 'dist', 'client', 'favicon-light.png')
+  );
+  const decodedLightFavicon = decodePngToRgba(faviconLightPngBuffer);
+  expect(decodedLightFavicon.width).toBe(FAVICON_PNG_SIZE);
+  expect(decodedLightFavicon.height).toBe(FAVICON_PNG_SIZE);
+  expect(decodedLightFavicon.pixels[3]).toBe(0);
+  const faviconLightExpectedDigest = createHash('sha256').update(lightLogoBytes).digest('hex');
+  expect(faviconLightPngBuffer.toString('latin1')).toContain(
+    `Comment\0src-sha256=${faviconLightExpectedDigest}`
   );
 
   const ogSvg = renderOgImageSvg();
   expect(ogSvg).toContain(
-    `<image x="88" y="98" width="48" height="48" href="data:image/png;base64,${faviconPngBuffer.toString('base64')}" />`
+    `<image x="88" y="98" width="48" height="48" href="data:image/png;base64,${iconPngBuffer.toString('base64')}" />`
   );
 
   const ogPngBuffer = readFileSync(path.resolve(repoRoot, 'dist', 'client', 'og.png'));
@@ -1177,14 +1209,16 @@ describe('documentation pages – head metadata & client script', () => {
       expect(page.html, page.path).toContain(
         '<link rel="sitemap" type="application/xml" href="/sitemap.xml" />'
       );
-      const pngFaviconTag = `<link rel="icon" type="image/png" sizes="${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}" href="/favicon.png" />`;
-      expect(page.html, page.path).toContain(pngFaviconTag);
+      const lightFaviconTag = `<link rel="icon" type="image/png" sizes="${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}" href="/favicon-light.png" media="(prefers-color-scheme: light)" />`;
+      const darkFaviconTag = `<link rel="icon" type="image/png" sizes="${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />`;
+      expect(page.html, page.path).toContain(lightFaviconTag);
+      expect(page.html, page.path).toContain(darkFaviconTag);
       expect(page.html, page.path).not.toContain('/favicon.svg');
       expect(page.html, page.path).toContain(
-        `<link rel="apple-touch-icon" sizes="${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}" href="/favicon.png" />`
+        `<link rel="apple-touch-icon" sizes="${FAVICON_PNG_SIZE}x${FAVICON_PNG_SIZE}" href="/icon.png" />`
       );
       expect(page.html, page.path).toContain(
-        `<img src="/favicon.png" alt="" width="26" height="26" class="brand-mark" />${SITE_NAME}</a>`
+        `<img src="/favicon-light.png" alt="" width="26" height="26" class="brand-mark theme-logo-light" /><img src="/favicon-dark.png" alt="" width="26" height="26" class="brand-mark theme-logo-dark" />${SITE_NAME}</a>`
       );
       expect(page.html, page.path).toContain(
         `<meta property="og:site_name" content="${SITE_NAME}" />`
@@ -1359,7 +1393,7 @@ describe('documentation pages – navigation & static assets', () => {
     expect(endpointsIndex).toBeGreaterThan(highlightsIndex);
     expect(pagerIndex).toBeGreaterThan(endpointsIndex);
     expect(html.slice(heroIndex, highlightsIndex)).toContain(
-      '<div class="hero-logo-wrap"><img src="/favicon.png" alt="" width="156" height="156" class="hero-logo" /></div>'
+      '<div class="hero-logo-wrap"><img src="/logo-light.png" alt="" width="156" height="156" class="hero-logo theme-logo-light" /><img src="/logo-dark.png" alt="" width="156" height="156" class="hero-logo theme-logo-dark" /></div>'
     );
     expect(
       countOccurrences(html, '<h2 class="feature-title"><svg class="ui-icon"')

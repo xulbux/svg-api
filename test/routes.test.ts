@@ -7,7 +7,7 @@
 
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { SERVICES_CONFIG } from '@/config/services';
-import { SITE_ORIGIN } from '@/config/site';
+import { BRAND_ICON_PNG_SIZE, SITE_ORIGIN } from '@/config/site';
 import { isThemeColorName, resolveColor, THEME_COLOR_NAMES, THEMES } from '@/config/theme';
 import app from '@/index';
 import {
@@ -413,7 +413,8 @@ describe('Hono routes on svg.nx.fo', () => {
     expect(response.headers.get('Content-Type')).toContain('text/html');
     const body = await response.text();
     expect(body).toContain('One Cohesive <span class="hero-accent">Dynamic SVG API</span>');
-    expect(body).toContain('class="hero-logo"');
+    expect(body).toContain('class="hero-logo theme-logo-light"');
+    expect(body).toContain('class="hero-logo theme-logo-dark"');
     expect(body).toContain('href="/docs"');
     expect(body).toContain('href="/builder/badge"');
     expect(body).toContain('<details class="code-drawer">');
@@ -581,13 +582,33 @@ describe('Hono routes on svg.nx.fo', () => {
     }
   });
 
-  it('serves /og.png (1280x640 RGB PNG), /favicon.png (192x192 RGBA PNG), and /og.svg with ETag revalidation', async () => {
-    const [rawOgPngRes, rawFaviconPngRes, rawOgSvgRes] = await requestAll(
-      ['/og.png', '/favicon.png', '/og.svg'],
+  it('serves /og.png (1280x640 RGB PNG), /logo-dark.png, /logo-light.png (512x512 RGBA PNGs), /favicon-dark.png, /favicon-light.png, /icon.png (192x192 RGBA PNGs), and /og.svg with ETag revalidation', async () => {
+    const [
+      rawOgPngRes,
+      rawLogoDarkRes,
+      rawLogoLightRes,
+      rawFaviconDarkRes,
+      rawFaviconLightRes,
+      rawIconPngRes,
+      rawOgSvgRes,
+    ] = await requestAll(
+      [
+        '/og.png',
+        '/logo-dark.png',
+        '/logo-light.png',
+        '/favicon-dark.png',
+        '/favicon-light.png',
+        '/icon.png',
+        '/og.svg',
+      ],
       TEST_ENV
     );
     const ogPngRes = requireDefined(rawOgPngRes, '/og.png');
-    const faviconPngRes = requireDefined(rawFaviconPngRes, '/favicon.png');
+    const logoDarkRes = requireDefined(rawLogoDarkRes, '/logo-dark.png');
+    const logoLightRes = requireDefined(rawLogoLightRes, '/logo-light.png');
+    const faviconDarkRes = requireDefined(rawFaviconDarkRes, '/favicon-dark.png');
+    const faviconLightRes = requireDefined(rawFaviconLightRes, '/favicon-light.png');
+    const iconPngRes = requireDefined(rawIconPngRes, '/icon.png');
     const ogSvgRes = requireDefined(rawOgSvgRes, '/og.svg');
 
     expect(ogPngRes.status).toBe(200);
@@ -614,27 +635,100 @@ describe('Hono routes on svg.nx.fo', () => {
     );
     expect(ogPngNotModified.status).toBe(304);
 
-    expect(faviconPngRes.status).toBe(200);
-    expect(faviconPngRes.headers.get('Content-Type')).toBe('image/png');
-    expect(faviconPngRes.headers.get('X-Content-Type-Options')).toBe('nosniff');
-    const faviconPngEtag = faviconPngRes.headers.get('ETag') ?? '';
-    expect(faviconPngEtag).toMatch(/^W\/"[\da-z]+-[\da-z]+"$/);
-    const faviconPngBytes = new Uint8Array(await faviconPngRes.arrayBuffer());
-    expect([...faviconPngBytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
-    const faviconPngView = new DataView(
-      faviconPngBytes.buffer,
-      faviconPngBytes.byteOffset,
-      faviconPngBytes.byteLength
+    expect(logoDarkRes.status).toBe(200);
+    expect(logoDarkRes.headers.get('Content-Type')).toBe('image/png');
+    expect(logoDarkRes.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    const logoDarkEtag = logoDarkRes.headers.get('ETag') ?? '';
+    expect(logoDarkEtag).toMatch(/^W\/"[\da-z]+-[\da-z]+"$/);
+    const logoDarkBytes = new Uint8Array(await logoDarkRes.arrayBuffer());
+    expect([...logoDarkBytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+    const logoDarkView = new DataView(
+      logoDarkBytes.buffer,
+      logoDarkBytes.byteOffset,
+      logoDarkBytes.byteLength
     );
-    expect(faviconPngView.getUint32(16)).toBe(FAVICON_PNG_SIZE);
-    expect(faviconPngView.getUint32(20)).toBe(FAVICON_PNG_SIZE);
-    expect(faviconPngBytes[25]).toBe(6); // 32-bit RGBA color type.
-    const faviconPngNotModified = await app.request(
-      '/favicon.png',
-      { headers: { 'If-None-Match': faviconPngEtag } },
+    expect(logoDarkView.getUint32(16)).toBe(BRAND_ICON_PNG_SIZE);
+    expect(logoDarkView.getUint32(20)).toBe(BRAND_ICON_PNG_SIZE);
+    const logoDarkNotModified = await app.request(
+      '/logo-dark.png',
+      { headers: { 'If-None-Match': logoDarkEtag } },
       TEST_ENV
     );
-    expect(faviconPngNotModified.status).toBe(304);
+    expect(logoDarkNotModified.status).toBe(304);
+
+    expect(logoLightRes.status).toBe(200);
+    expect(logoLightRes.headers.get('Content-Type')).toBe('image/png');
+    const logoLightEtag = logoLightRes.headers.get('ETag') ?? '';
+    expect(logoLightEtag).toMatch(/^W\/"[\da-z]+-[\da-z]+"$/);
+    expect(logoLightEtag).not.toBe(logoDarkEtag);
+    const logoLightBytes = new Uint8Array(await logoLightRes.arrayBuffer());
+    const logoLightView = new DataView(
+      logoLightBytes.buffer,
+      logoLightBytes.byteOffset,
+      logoLightBytes.byteLength
+    );
+    expect(logoLightView.getUint32(16)).toBe(BRAND_ICON_PNG_SIZE);
+    expect(logoLightView.getUint32(20)).toBe(BRAND_ICON_PNG_SIZE);
+    const logoLightNotModified = await app.request(
+      '/logo-light.png',
+      { headers: { 'If-None-Match': logoLightEtag } },
+      TEST_ENV
+    );
+    expect(logoLightNotModified.status).toBe(304);
+
+    expect(faviconDarkRes.status).toBe(200);
+    expect(faviconDarkRes.headers.get('Content-Type')).toBe('image/png');
+    expect(faviconDarkRes.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    const faviconDarkEtag = faviconDarkRes.headers.get('ETag') ?? '';
+    expect(faviconDarkEtag).toMatch(/^W\/"[\da-z]+-[\da-z]+"$/);
+    const faviconDarkBytes = new Uint8Array(await faviconDarkRes.arrayBuffer());
+    expect([...faviconDarkBytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+    const faviconDarkView = new DataView(
+      faviconDarkBytes.buffer,
+      faviconDarkBytes.byteOffset,
+      faviconDarkBytes.byteLength
+    );
+    expect(faviconDarkView.getUint32(16)).toBe(FAVICON_PNG_SIZE);
+    expect(faviconDarkView.getUint32(20)).toBe(FAVICON_PNG_SIZE);
+    expect(faviconDarkBytes[25]).toBe(6); // 32-bit RGBA color type.
+    const faviconDarkNotModified = await app.request(
+      '/favicon-dark.png',
+      { headers: { 'If-None-Match': faviconDarkEtag } },
+      TEST_ENV
+    );
+    expect(faviconDarkNotModified.status).toBe(304);
+
+    expect(faviconLightRes.status).toBe(200);
+    expect(faviconLightRes.headers.get('Content-Type')).toBe('image/png');
+    const faviconLightEtag = faviconLightRes.headers.get('ETag') ?? '';
+    expect(faviconLightEtag).toMatch(/^W\/"[\da-z]+-[\da-z]+"$/);
+    expect(faviconLightEtag).not.toBe(faviconDarkEtag);
+    const faviconLightBytes = new Uint8Array(await faviconLightRes.arrayBuffer());
+    const faviconLightView = new DataView(
+      faviconLightBytes.buffer,
+      faviconLightBytes.byteOffset,
+      faviconLightBytes.byteLength
+    );
+    expect(faviconLightView.getUint32(16)).toBe(FAVICON_PNG_SIZE);
+    expect(faviconLightView.getUint32(20)).toBe(FAVICON_PNG_SIZE);
+    expect(faviconLightBytes[25]).toBe(6);
+    const faviconLightNotModified = await app.request(
+      '/favicon-light.png',
+      { headers: { 'If-None-Match': faviconLightEtag } },
+      TEST_ENV
+    );
+    expect(faviconLightNotModified.status).toBe(304);
+
+    expect(iconPngRes.status).toBe(200);
+    expect(iconPngRes.headers.get('Content-Type')).toBe('image/png');
+    const iconPngEtag = iconPngRes.headers.get('ETag') ?? '';
+    expect(iconPngEtag).toMatch(/^W\/"[\da-z]+-[\da-z]+"$/);
+    const iconPngNotModified = await app.request(
+      '/icon.png',
+      { headers: { 'If-None-Match': iconPngEtag } },
+      TEST_ENV
+    );
+    expect(iconPngNotModified.status).toBe(304);
 
     expect(ogSvgRes.status).toBe(200);
     expect(ogSvgRes.headers.get('Content-Type')).toContain('image/svg+xml');
@@ -724,10 +818,10 @@ describe('Hono routes on svg.nx.fo', () => {
     expect(svg).toContain('width="32" height="6" rx="3"');
   });
 
-  it('renders 1-segment 22px badge under /badge/:label, CTA buttons under /button/* and /btn/*, and 301-redirects /favicon.svg to /favicon.png', async () => {
+  it('renders 1-segment 22px badge under /badge/:label, CTA buttons under /button/* and /btn/*, and 301-redirects /favicon.svg to /favicon-dark.png', async () => {
     const faviconRes = await app.request('/favicon.svg', {}, TEST_ENV);
     expect(faviconRes.status).toBe(301);
-    expect(faviconRes.headers.get('Location')).toBe('/favicon.png');
+    expect(faviconRes.headers.get('Location')).toBe('/favicon-dark.png');
 
     const singleBadgeRes = await app.request(
       '/badge/xulbux?color=indigo&icon=sparkles',
@@ -1075,14 +1169,16 @@ describe('response headers & revalidation', () => {
       HTML_SECURITY_HEADERS['Content-Security-Policy']
     );
 
-    const [faviconIcoRes, faviconSvgRes] = await requestAll(
-      ['/favicon.ico', '/favicon.svg'],
+    const [faviconIcoRes, faviconPngRes, faviconSvgRes] = await requestAll(
+      ['/favicon.ico', '/favicon.png', '/favicon.svg'],
       TEST_ENV
     );
     expect(faviconIcoRes?.status).toBe(301);
-    expect(faviconIcoRes?.headers.get('Location')).toBe('/favicon.png');
+    expect(faviconIcoRes?.headers.get('Location')).toBe('/favicon-dark.png');
+    expect(faviconPngRes?.status).toBe(301);
+    expect(faviconPngRes?.headers.get('Location')).toBe('/favicon-dark.png');
     expect(faviconSvgRes?.status).toBe(301);
-    expect(faviconSvgRes?.headers.get('Location')).toBe('/favicon.png');
+    expect(faviconSvgRes?.headers.get('Location')).toBe('/favicon-dark.png');
   });
 
   it('sends CORS, CSP, nosniff, and per-route Cache-Control headers on every SVG route kind', async () => {
@@ -1200,11 +1296,11 @@ describe('response headers & revalidation', () => {
     expect(await cachedRevalidatedRes.text()).toBe('');
     expect(stub.storedKeys).toHaveLength(1);
 
-    const faviconRes = await app.request('/favicon.png', {}, TEST_ENV);
+    const faviconRes = await app.request('/favicon-dark.png', {}, TEST_ENV);
     const faviconEtag = faviconRes.headers.get('ETag') ?? '';
     expect(faviconEtag).toMatch(/^W\/"/);
     const faviconRevalidatedRes = await app.request(
-      '/favicon.png',
+      '/favicon-dark.png',
       { headers: { 'If-None-Match': faviconEtag } },
       TEST_ENV
     );

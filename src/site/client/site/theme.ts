@@ -58,6 +58,15 @@ export function initThemeAndMotion(
     return darkSchemeQuery.matches ? 'dark' : 'light';
   }
 
+  /** Keep the `<link rel="icon">` matching the browser's color scheme ordered last so tab icons update live across all browsers. */
+  function syncBrowserFavicon(): void {
+    const browserScheme = getSystemScheme();
+    const matchingFavicon = document.querySelector<HTMLLinkElement>(
+      `link[rel="icon"][media*="${browserScheme}"]`
+    );
+    matchingFavicon?.parentNode?.appendChild(matchingFavicon);
+  }
+
   /**
    * Apply an explicit color scheme (or follow the system with `undefined`) to the color-scheme and theme-color meta tags,
    * and sync the theme switch state.
@@ -110,6 +119,7 @@ export function initThemeAndMotion(
     }
   }
 
+  syncBrowserFavicon();
   applyScheme(sanitizeScheme(readStorage(siteConfig.schemeStorageKey)));
   applyPreviewBg(sanitizePreviewBg(readStorage(siteConfig.previewBgStorageKey)));
   if (reducedMotionQuery.matches) {
@@ -125,6 +135,7 @@ export function initThemeAndMotion(
   });
 
   darkSchemeQuery.addEventListener('change', () => {
+    syncBrowserFavicon();
     applyScheme(sanitizeScheme(schemeMeta?.content));
   });
 

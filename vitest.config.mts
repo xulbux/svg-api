@@ -66,6 +66,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
+      '@assets': path.resolve(import.meta.dirname, 'assets'),
       '@bundles': path.resolve(import.meta.dirname, 'dist/client'),
       '@scripts': path.resolve(import.meta.dirname, 'scripts'),
     },

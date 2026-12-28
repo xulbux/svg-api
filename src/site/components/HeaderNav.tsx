@@ -112,7 +112,20 @@ function renderHeaderNav(activeNav: NavPageId, sidebar: PageSidebar | undefined)
     <header class="site-header">
       <div class="header-inner">
         <a href="/" class="brand-link" tabindex="0">
-          <img src="/favicon.png" alt="" width="26" height="26" class="brand-mark" />
+          <img
+            src="/favicon-light.png"
+            alt=""
+            width="26"
+            height="26"
+            class="brand-mark theme-logo-light"
+          />
+          <img
+            src="/favicon-dark.png"
+            alt=""
+            width="26"
+            height="26"
+            class="brand-mark theme-logo-dark"
+          />
           {SITE_NAME}
         </a>
         <div class="header-nav-row">

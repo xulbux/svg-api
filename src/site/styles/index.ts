@@ -170,9 +170,15 @@ function getThemeTokens(): readonly ThemeToken[] {
       name: 'shadow-dialog',
     },
     {
-      dark: 'blur(56px) opacity(0.25)',
+      dark: "url('/logo-dark.png')",
       isColor: false,
-      light: 'blur(12px) brightness(0) opacity(0.1)',
+      light: "url('/logo-light.png')",
+      name: 'hero-logo-bg',
+    },
+    {
+      dark: 'blur(56px) opacity(0.28)',
+      isColor: false,
+      light: 'blur(36px) opacity(0.22)',
       name: 'hero-logo-glow',
     },
     { dark: '1', isColor: false, light: '0', name: 'is-dark' },
@@ -247,6 +253,28 @@ ${renderBaseTokenBindings('dark', false)}}
 ${lightOverrideSelector} {
   color-scheme: light;
 ${renderBaseTokenBindings('light', false)}}
+
+:root .theme-logo-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(${lightOverrideSelector}) .theme-logo-light {
+    display: none;
+  }
+
+  :root:not(${lightOverrideSelector}) .theme-logo-dark {
+    display: block;
+  }
+}
+
+${darkOverrideSelector} .theme-logo-light {
+  display: none;
+}
+
+${darkOverrideSelector} .theme-logo-dark {
+  display: block;
+}
 
 @supports (color: light-dark(white, black)) {
   :root {

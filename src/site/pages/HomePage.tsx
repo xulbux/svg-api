@@ -215,7 +215,20 @@ function HomePage(): HtmlFragment {
           </div>
         </div>
         <div class="hero-logo-wrap">
-          <img src="/favicon.png" alt="" width="156" height="156" class="hero-logo" />
+          <img
+            src="/logo-light.png"
+            alt=""
+            width="156"
+            height="156"
+            class="hero-logo theme-logo-light"
+          />
+          <img
+            src="/logo-dark.png"
+            alt=""
+            width="156"
+            height="156"
+            class="hero-logo theme-logo-dark"
+          />
         </div>
       </section>
       <section class="feature-grid" aria-label="Highlights">

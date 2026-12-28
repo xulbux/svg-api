@@ -33,7 +33,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url('/favicon.png') center / contain no-repeat;
+  background: var(--c-hero-logo-bg) center / contain no-repeat;
   filter: var(--c-hero-logo-glow);
 }
 
