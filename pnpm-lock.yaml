@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@iconify-json/devicon-plain':
-        specifier: ^1.2.84
-        version: 1.2.85
+        specifier: ^1.2.86
+        version: 1.2.86
       '@iconify-json/file-icons':
         specifier: ^1.2.2
         version: 1.2.2
@@ -179,8 +179,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.4
       lucide-static:
-        specifier: ^1.94.0
-        version: 1.94.0
+        specifier: ^1.96.0
+        version: 1.96.0
       opentype.js:
         specifier: ^2.0.2
         version: 2.0.2
@@ -436,8 +436,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@iconify-json/devicon-plain@1.2.85':
-    resolution: {integrity: sha512-Lim+yIo21T+dLY28JvnMu799yr6zbiPqGg6F5wuv9Ton8AP24QKlidBfvVJ58d+3cI7vUAsbQtfeCLt2NHmhRw==}
+  '@iconify-json/devicon-plain@1.2.86':
+    resolution: {integrity: sha512-lrIrxlwB95fyPDEbwy3Rt4LNZM4woz1EhTXGgmQmllGw+IYpUWFJ+cN5jZq1zvHT87/xNBofz46iMfKsLK4fIA==}
 
   '@iconify-json/file-icons@1.2.2':
     resolution: {integrity: sha512-ajk44wYGTiu79EAyrfNHNaxZ1/2Z1xuSOAvYUT/pAPWHc+P6n9TUZP/ccnPG18kx0WMBxmkHHQ9/zkm6ENhk+Q==}
@@ -1537,8 +1537,8 @@ packages:
   linkify-it@6.1.0:
     resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
 
-  lucide-static@1.94.0:
-    resolution: {integrity: sha512-g/BZwgqPboPZwtf7CUJgHCK//zBBzVB4xbFRSBEgY6vad5fFY+YkgIWvRtsxQHnW8QM1WlAkrL/wD48xk8QmuQ==}
+  lucide-static@1.96.0:
+    resolution: {integrity: sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==}
 
   magic-string@1.5.2:
     resolution: {integrity: sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA==}
@@ -2135,7 +2135,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@iconify-json/devicon-plain@1.2.85':
+  '@iconify-json/devicon-plain@1.2.86':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -2908,7 +2908,7 @@ snapshots:
     dependencies:
       uc.micro: 3.0.0
 
-  lucide-static@1.94.0: {}
+  lucide-static@1.96.0: {}
 
   magic-string@1.5.2:
     dependencies:

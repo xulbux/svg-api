@@ -36,11 +36,11 @@
   },
   "packageManager": "pnpm@12.15.0",
   "dependencies": {
-    "@iconify-json/devicon-plain": "^1.2.84",
+    "@iconify-json/devicon-plain": "^1.2.86",
     "@iconify-json/file-icons": "^1.2.2",
     "@iconify-json/simple-icons": "^1.2.107",
     "hono": "^5.0.3",
-    "lucide-static": "^1.94.0",
+    "lucide-static": "^1.96.0",
     "opentype.js": "^2.0.2"
   },
   "devDependencies": {
